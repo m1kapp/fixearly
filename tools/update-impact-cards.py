@@ -334,6 +334,8 @@ BLURB = {
     "jupyterlab/jupyterlab": ("Jupyter 노트북 IDE", "Jupyter notebook IDE"),
     "compiler-explorer/compiler-explorer": ("godbolt 컴파일러 탐색기", "godbolt compiler explorer"),
     "NervJS/taro": ("크로스 플랫폼 React 프레임워크", "cross-platform React framework"),
+    "HumanSignal/label-studio": ("데이터 라벨링 도구", "data labeling tool"),
+    "usebruno/bruno": ("오프라인 API 클라이언트", "offline API client"),
     "outline/outline": ("팀 위키·문서", "team knowledge base"),
     "nocodb/nocodb": ("노코드 DB · Airtable 대안", "no-code database"),
     "novuhq/novu": ("알림 인프라", "notification infrastructure"),
