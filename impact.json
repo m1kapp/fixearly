@@ -1542,6 +1542,16 @@
    "pr": 10098,
    "createdAt": "2026-12-07T14:43:03Z",
    "status": "waiting"
+  },
+  {
+   "title": "요청 기록 저장 실패가 로그 대신 처리 안 된 거절로 샘",
+   "titleEn": "A failed request-history write escapes as an unhandled rejection instead of being logged",
+   "type": "try 안 await 없는 return (return this.#updateFiles() 를 await 없이 반환해 SQLite 쓰기 실패가 catch 의 로그·false 를 건너뛴다 — 쌍둥이 runner-exchange 는 잡는다)",
+   "repo": "usebruno/bruno",
+   "repoLabel": "bruno · 48.8k★",
+   "pr": 10122,
+   "createdAt": "2026-12-07T14:52:46Z",
+   "status": "waiting"
   }
  ],
  "generatedAt": "2026-12-07T14:45:35.627Z"

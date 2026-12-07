@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:47:43Z",
+  "generatedAt": "2026-12-07T14:57:11Z",
   "method": "latest 60 closed PRs; merged non-bot external contributors; medianDays is the one we judge by",
   "repos": {
     "Automattic/mongoose": {
@@ -399,14 +399,14 @@
       "sampledClosed": 60
     },
     "grafana/grafana": {
-      "medianDays": 2.8,
-      "averageDays": 3.6,
-      "mergedExternal": 23,
-      "acceptancePct": 44,
+      "medianDays": 1.8,
+      "averageDays": 3.5,
+      "mergedExternal": 24,
+      "acceptancePct": 46,
       "closedExternal": 52,
-      "driveByAcceptancePct": 42,
-      "driveByMerged": 13,
-      "driveByClosed": 31,
+      "driveByAcceptancePct": 39,
+      "driveByMerged": 11,
+      "driveByClosed": 28,
       "sampledClosed": 60
     },
     "immich-app/immich": {
@@ -564,14 +564,14 @@
       "sampledClosed": 60
     },
     "n8n-io/n8n": {
-      "medianDays": 0.5,
-      "averageDays": 2.7,
-      "mergedExternal": 27,
-      "acceptancePct": 77,
-      "closedExternal": 35,
-      "driveByAcceptancePct": 69,
-      "driveByMerged": 11,
-      "driveByClosed": 16,
+      "medianDays": 2.7,
+      "averageDays": 2.9,
+      "mergedExternal": 29,
+      "acceptancePct": 78,
+      "closedExternal": 37,
+      "driveByAcceptancePct": 71,
+      "driveByMerged": 12,
+      "driveByClosed": 17,
       "sampledClosed": 60
     },
     "nestjs/nest": {
@@ -598,13 +598,13 @@
     },
     "nodejs/node": {
       "medianDays": 7.0,
-      "averageDays": 11.0,
+      "averageDays": 10.5,
       "mergedExternal": 21,
-      "acceptancePct": 78,
-      "closedExternal": 27,
-      "driveByAcceptancePct": 71,
-      "driveByMerged": 12,
-      "driveByClosed": 17,
+      "acceptancePct": 81,
+      "closedExternal": 26,
+      "driveByAcceptancePct": 69,
+      "driveByMerged": 11,
+      "driveByClosed": 16,
       "sampledClosed": 60
     },
     "novuhq/novu": {
@@ -861,8 +861,8 @@
       "sampledClosed": 60
     },
     "strapi/strapi": {
-      "medianDays": 3.3,
-      "averageDays": 12.0,
+      "medianDays": 4.3,
+      "averageDays": 12.2,
       "mergedExternal": 26,
       "acceptancePct": 55,
       "closedExternal": 47,
@@ -959,15 +959,26 @@
       "driveByClosed": 31,
       "sampledClosed": 60
     },
+    "usebruno/bruno": {
+      "medianDays": 8.0,
+      "averageDays": 13.8,
+      "mergedExternal": 17,
+      "acceptancePct": 45,
+      "closedExternal": 38,
+      "driveByAcceptancePct": 57,
+      "driveByMerged": 12,
+      "driveByClosed": 21,
+      "sampledClosed": 60
+    },
     "vercel/next.js": {
       "medianDays": 1.3,
-      "averageDays": 19.0,
-      "mergedExternal": 20,
-      "acceptancePct": 57,
+      "averageDays": 18.4,
+      "mergedExternal": 21,
+      "acceptancePct": 60,
       "closedExternal": 35,
-      "driveByAcceptancePct": 18,
-      "driveByMerged": 2,
-      "driveByClosed": 11,
+      "driveByAcceptancePct": 31,
+      "driveByMerged": 4,
+      "driveByClosed": 13,
       "sampledClosed": 60
     },
     "vercel/turborepo": {

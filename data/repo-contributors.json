@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T14:48:24+00:00",
+  "generatedAt": "2026-12-07T14:57:50+00:00",
   "method": "GitHub REST contributors?per_page=1&anon=true; last-page count; commit authors, not unique humans",
   "repos": {
     "Automattic/mongoose": 1132,
@@ -27,7 +27,7 @@
     "directus/directus": 600,
     "eslint/eslint": 1263,
     "excalidraw/excalidraw": 381,
-    "facebook/react": 2029,
+    "facebook/react": 2030,
     "fishjar/kiss-translator": 105,
     "framework7io/framework7": 181,
     "gkurt/tegaki": 12,
@@ -66,6 +66,7 @@
     "toeverything/AFFiNE": 299,
     "twentyhq/twenty": 809,
     "typeorm/typeorm": 1271,
+    "usebruno/bruno": 514,
     "vercel/turborepo": 746,
     "vitejs/vite": 1403,
     "withastro/astro": 1283

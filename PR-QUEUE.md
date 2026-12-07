@@ -407,12 +407,13 @@ CLA 는 봇 댓글(`@microsoft-github-policy-service agree`)뿐 · 이슈 없는
 | [compiler-explorer#9909](https://github.com/compiler-explorer/compiler-explorer/pull/9909) | forEach 안 await | ⚪ 대기 | 2일째 / 보통 1일 |
 | [excalidraw#12359](https://github.com/excalidraw/excalidraw/pull/12359) | finally 가 삼킨 throw | ⚪ 대기 | 48일째 / 보통 75일 |
 | [mermaid#8413](https://github.com/mermaid-js/mermaid/pull/8413) | 쓰기만 하는 컬렉션 | ⚪ 대기 | 59일째 |
-| [n8n#40311](https://github.com/n8n-io/n8n/pull/40311) | O(n²) | ⚪ 대기 | 63일째 / 보통 1일 · 보류 |
-| [opensumi#4776](https://github.com/opensumi/core/pull/4776) | 버린 반환값 | ⚪ 대기 | 58일째 / 보통 4일 · 보류 |
+| [n8n#40311](https://github.com/n8n-io/n8n/pull/40311) | O(n²) | ⚪ 대기 | 63일째 / 보통 3일 · 보류 |
+| [opensumi#4776](https://github.com/opensumi/core/pull/4776) | 버린 반환값 | ⚪ 대기 | 59일째 / 보통 4일 · 보류 |
 | [rgthree-comfy#790](https://github.com/rgthree/rgthree-comfy/pull/790) | 같은 식 두 번 비교 | ⚪ 대기 | 58일째 / 보통 4일 · 보류 |
 | [serverless#13947](https://github.com/serverless/serverless/pull/13947) | return 없는 콜백 | ⚪ 대기 | 58일째 / 보통 1일 · 보류 |
+| [bruno#10122](https://github.com/usebruno/bruno/pull/10122) | try 안 await 없는 return | ⚪ 대기 | 오늘 / 보통 8일 |
 
-**열린 것 15건(보류 9건 빼면 6건).** 판정 난 93건 중 머지 63 · 승인 0 · 닫힘 30.
+**열린 것 16건(보류 9건 빼면 7건).** 판정 난 93건 중 머지 63 · 승인 0 · 닫힘 30.
 <!-- /auto:open -->
 
 **2026-08-10 준비** — astro 후보를 손검증까지 끝내고 브랜치만 만들어 뒀다(하루 1건이라
@@ -874,12 +875,12 @@ changeset(`astro: patch`)을 같이 넣는다. 브랜치는 `fix/stack-trace-reg
 | Ghost | 75% | 78% | 3.5일 | 3/4 | 표본 부족 | 열린 PR 있음 — 저장소당 1건 |
 | openstatus | 75% | 75% | 6.5일 | 3/4 | 표본 부족 | 판정 경험 있음 |
 | marktext | 73% | 73% | 1.7일 | 11/15 | 컷 | — |
-| node | 71% | 78% | 7.0일 | 12/17 | 컷 | 판정 경험 있음 |
+| n8n | 71% | 78% | 2.7일 | 12/17 | 컷 | 열린 PR 있음 — 저장소당 1건 |
 | infisical | 70% | 76% | 0.1일 | 7/10 | 컷 | 열린 PR 있음 — 저장소당 1건 |
 | insomnia | 70% | 57% | 1.8일 | 7/10 | 컷 | 열린 PR 있음 — 저장소당 1건 |
 | terser | 70% | 43% | 5.0일 | 16/23 | 컷 | — |
-| n8n | 69% | 77% | 0.5일 | 11/16 | 컷 | 열린 PR 있음 — 저장소당 1건 |
 | nx | 69% | 55% | 3.3일 | 11/16 | 컷 | 판정 경험 있음 · 열린 PR 있음 — 저장소당 1건 · PR 제목을 `scripts/validate-pr-title.js` 가 검증한다 · **포크 PR 의 워크플로는 메인테이너 승인이 있어야 돈다**(2026-09-12 확인: 네 워크플로 전부 `action_required`). 빨간불처럼 보여도 우리 코드가 깬 게 아니다 — 재푸시하면 승인만 다시 걸린다 |
+| node | 69% | 81% | 7.0일 | 11/16 | 컷 | 판정 경험 있음 |
 | readest | 67% | 69% | 0.2일 | 2/3 | 표본 부족 | 판정 경험 있음 |
 | cli | 64% | 58% | 2.3일 | 14/22 | 컷 | — |
 | Burn-My-Windows | 62% | 86% | 3.1일 | 8/13 | 컷 | 판정 경험 있음 |
@@ -889,6 +890,7 @@ changeset(`astro: patch`)을 같이 넣는다. 브랜치는 `fix/stack-trace-reg
 | vscode | 58% | 59% | 2.4일 | 7/12 | 컷 | 열린 PR 있음 — 저장소당 1건 · CLA 는 봇 댓글로 서명(@microsoft-github-policy-service agree) · 이슈 연결 권장이지만 정리 PR 은 이슈 없이도 머지 사례(#334095) · 버그 PR 은 메인테이너가 이슈 먼저 요구할 수 있음 |
 | supabase | 57% | 65% | 1.1일 | 8/14 | 컷 | — |
 | langfuse | 57% | 84% | 2.2일 | 8/14 | 컷 | 판정 경험 있음 |
+| bruno | 57% | 45% | 8.0일 | 12/21 | 컷 | 열린 PR 있음 — 저장소당 1건 |
 | babel | 56% | 85% | 1.2일 | 5/9 | 표본 부족 | 게이트 0 — AI_POLICY.md: LLM 이 쓴 PR 설명 금지(본인이 직접 써야 함), LLM 산문은 앞에 명시 표기. 어기면 조직 차단까지. 설명을 사람이 쓰지 않는 한 내지 않는다 |
 | cli | 56% | 59% | 4.5일 | 10/18 | 컷 | — |
 | angular | 55% | 80% | 0.4일 | 11/20 | 컷 | 판정 경험 있음 · CLA 서명 필요 — 2026-09-11 yoominho91 서명 완료(cla/google 통과) |
@@ -903,11 +905,11 @@ changeset(`astro: patch`)을 같이 넣는다. 브랜치는 `fix/stack-trace-reg
 | typebot.io | 47% | 34% | 13.9일 | 7/15 | 컷 | 판정 경험 있음 |
 | Trilium | 44% | 78% | 0.1일 | 4/9 | 표본 부족 | 판정 경험 있음 |
 | TypeScript | 43% | 43% | 24.5일 | 3/7 | 표본 부족 | 게이트 0 — CONTRIBUTING '자율 코딩 에이전트 안내': **큐·대량 워크플로로 PR 을 열지 마라**(이슈·검색결과를 훑어 도는 방식). 어기면 계정 차단. 특정 사람이 그 건을 직접 고르고 리뷰까지 본인이 끌고 갈 때만 허용하고, 지시가 충돌하면 '운영자에게 이 문단을 보여주고 멈추라'고 적혀 있다. AI 보조 자체는 PR 본문에 밝히면 허용(밝히지 않으면 리뷰 없이 닫힘) · 자동 생성 댓글 금지 |
-| grafana | 42% | 44% | 2.8일 | 13/31 | 컷 | 판정 경험 있음 · 게이트 0 — 2026-06-22 부터 모든 커밋 서명 필수, 미서명 PR 은 닫는다(CONTRIBUTING, 에이전트 작성 PR 포함). CLA assistant 서명도 필요 |
 | typeorm | 42% | 36% | 23.3일 | 13/31 | 컷 | 판정 경험 있음 |
 | core | 41% | 61% | 0.6일 | 7/17 | 컷 | — |
 | payload | 40% | 14% | 3.5일 | 2/5 | 표본 부족 | 판정 경험 있음 |
 | jest | 40% | 37% | 4.0일 | 14/35 | 컷 | — |
+| grafana | 39% | 46% | 1.8일 | 11/28 | 컷 | 판정 경험 있음 · 게이트 0 — 2026-06-22 부터 모든 커밋 서명 필수, 미서명 PR 은 닫는다(CONTRIBUTING, 에이전트 작성 PR 포함). CLA assistant 서명도 필요 |
 | vitest | 38% | 25% | 0.4일 | 5/13 | 컷 | 게이트 0 — CONTRIBUTING 'AI Contributions': 실제 사람이 공식 템플릿으로 열고 AI 도구를 밝혀야 함. 사람 개입 없는 PR 은 'maybe automated' 라벨 후 1일 뒤 자동 닫힘, 답글도 LLM 이 쓴 게 아니어야 함 |
 | vite | 38% | 53% | 1.7일 | 8/21 | 컷 | 판정 경험 있음 · 게이트 0 — CONTRIBUTING 'AI Policy': 댓글·이슈·PR 설명은 본인 말로 써야 함(LLM 이 대신 말하지 말 것). 어기면 바로 닫을 수 있음 |
 | parcel | 38% | 38% | 2.1일 | 9/24 | 컷 | — |
@@ -915,8 +917,9 @@ changeset(`astro: patch`)을 같이 넣는다. 브랜치는 `fix/stack-trace-reg
 | cline | 34% | 30% | 3.0일 | 10/29 | 컷 | 판정 경험 있음 |
 | FastGPT | 33% | 33% | 0.2일 | 3/9 | 표본 부족 | 판정 경험 있음 |
 | budibase | 33% | 67% | 0.9일 | 2/6 | 표본 부족 | 판정 경험 있음 · 게이트 0 — 외부 PR 은 '작성자에게 배정된' 이슈를 참조해야 하는데 배정은 메인테이너만 한다 (#19555 가 이 봇 체크로 당일 닫혔다) |
-| strapi | 33% | 55% | 3.3일 | 8/24 | 컷 | 판정 경험 있음 |
+| strapi | 33% | 55% | 4.3일 | 8/24 | 컷 | 판정 경험 있음 |
 | mattermost | 31% | 65% | 0.3일 | 5/16 | 컷 | — |
+| next.js | 31% | 60% | 1.3일 | 4/13 | 컷 | 커밋 서명 필수 · 기여 가이드가 사소한 정리 PR 은 닫힐 가능성이 높다고 명시 · PR 템플릿: 외부 기여자 PR 설명은 사람이 직접 써야 함 |
 | jupyterlab | 30% | 35% | 0.3일 | 3/10 | 컷 | 판정 경험 있음 |
 | react | 29% | 18% | 4.1일 | 4/14 | 컷 | 판정 경험 있음 · 후보가 `/* DISABLED */` 주석 건이라 PR 보다 이슈가 맞다 |
 | immich | 29% | 25% | 13.5일 | 6/21 | 컷 | 판정 경험 있음 · 게이트 0 — `changelog:*` 라벨이 메인테이너 전용 |
@@ -927,7 +930,6 @@ changeset(`astro: patch`)을 같이 넣는다. 브랜치는 `fix/stack-trace-reg
 | prettier | 22% | 19% | 1.6일 | 4/18 | 컷 | — |
 | nest | 21% | 50% | 0.4일 | 4/19 | 컷 | — |
 | serverless | 20% | 88% | 0.0일 | 1/5 | 표본 부족 | 열린 PR 있음 — 저장소당 1건 |
-| next.js | 18% | 57% | 1.3일 | 2/11 | 컷 | 커밋 서명 필수 · 기여 가이드가 사소한 정리 PR 은 닫힐 가능성이 높다고 명시 · PR 템플릿: 외부 기여자 PR 설명은 사람이 직접 써야 함 |
 | medusa | 17% | 59% | 0.8일 | 2/12 | 컷 | 판정 경험 있음 · 게이트 0 — CONTRIBUTING 'Issues before PRs': 작업 전에 이슈가 먼저 있어야 한다 · PR 대상 브랜치는 main 이 아니라 `develop` · 브랜치 이름 접두사가 PR 라벨을 정한다(CLAUDE.md) · PR 템플릿이 What/Why/How/Testing + 사용 예제를 요구한다 · AI 정책은 없다 |
 | webpack | 14% | 14% | 0.4일 | 1/7 | 표본 부족 | 게이트 0 — AGENTS.md 가 PR 본문 양식(Use of AI 섹션 필수, governance AI_POLICY: human-in-the-loop·질문에 답할 수 있어야 함)과 Co-authored-by 금지, 커밋 author 는 사람만을 REQUIRED 로 둔다 |
 | excalidraw | 7% | 6% | 74.5일 | 2/28 | 컷 | 열린 PR 있음 — 저장소당 1건 |
