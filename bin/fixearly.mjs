@@ -57,7 +57,7 @@ const wantAll = args.includes("--all");
 // 의존성 취약점은 네트워크(OSV.dev)를 타므로 옵트인이다. 오프라인에서도 결과가 나와야 한다.
 const wantDeps = args.includes("--deps");
 // 탐지 규칙 버전 — 규칙이 바뀌면 올린다. 직전 실행과의 신규·해소 비교가 규칙 변경 때문인지 가린다.
-const RULES_VERSION = "v18";
+const RULES_VERSION = "v19";
 
 // 소스 파일 수집
 function collectFiles(dir, exts = [".ts", ".tsx", ".js", ".jsx", ".mjs", ".cjs"]) {
@@ -1118,6 +1118,7 @@ function analyzeTextbookIssues(ts, fileContents) {
   const selfCompare = [];
   const asyncInCondition = [];
   const finallySwallow = [];
+  const returnInTry = [];
 
   for (const { file, content } of fileContents) {
     const kind = scriptKindOf(ts, file);
@@ -1669,6 +1670,7 @@ function analyzeTextbookIssues(ts, fileContents) {
     collectSelfCompare(ts, sf, file, lineOf, selfCompare);
     collectAsyncInCondition(ts, sf, file, lineOf, asyncInCondition);
     collectFinallySwallow(ts, sf, file, lineOf, finallySwallow);
+    collectReturnInTry(ts, sf, file, lineOf, returnInTry);
   }
 
   // 가드 [FP:index-repo-startswith-style]: 저장소 전체에 `!s.indexOf(x)` 가 3번 이상이면 그 저자는 위치를 "0번 자리"
@@ -1696,6 +1698,7 @@ function analyzeTextbookIssues(ts, fileContents) {
     selfCompare: { count: selfCompare.length, worst: selfCompare.slice(0, 6) },
     asyncInCondition: { count: asyncInCondition.length, worst: asyncInCondition.slice(0, 6) },
     finallySwallow: { count: finallySwallow.length, worst: finallySwallow.slice(0, 6) },
+    returnInTry: { count: returnInTry.length, worst: returnInTry.slice(0, 6) },
   };
 }
 
@@ -1844,6 +1847,69 @@ function collectAsyncInCondition(ts, sf, file, lineOf, out) {
     ts.forEachChild(n, visit);
   };
   visit(sf);
+}
+
+// ── try 안 await 없는 return: async 함수에서 `try { return load(); } catch { return fallback; }` 은 load 가 거절해도
+// catch 가 안 돈다 — 거절은 함수가 반환된 뒤에 일어나 try 를 이미 벗어났다. 대체값·로그·경고가 통째로 빠지고 거절이 새어 나간다.
+// 원형(2026-12-07): 코퍼스 75곳 78건 · 21곳. n8n credentials.service "복호화 실패면 [] 로 넘어간다" 는 주석이 그대로 죽어 있었다.
+// 같은 파일에 async 로 선언된 함수·this 메서드만 본다(타입 정보 없이 Promise 를 아는 길). catch 가 다시 던지기만 하면 무해해서 뺀다.
+function collectReturnInTry(ts, sf, file, lineOf, out) {
+  const isAsync = (fn) => !!fn?.modifiers?.some((m) => m.kind === ts.SyntaxKind.AsyncKeyword);
+  const fnAsync = new Map(), methodAsync = new Map();
+  const mark = (map, name, a) => map.set(name, map.has(name) ? (map.get(name) && a) : a);
+  const collect = (n) => {
+    if (ts.isFunctionDeclaration(n) && n.name) mark(fnAsync, n.name.text, isAsync(n));
+    else if (ts.isVariableDeclaration(n) && ts.isIdentifier(n.name) && n.initializer &&
+             (ts.isArrowFunction(n.initializer) || ts.isFunctionExpression(n.initializer))) mark(fnAsync, n.name.text, isAsync(n.initializer));
+    else if ((ts.isMethodDeclaration(n) || ts.isPropertyDeclaration(n)) && n.name &&
+             (ts.isIdentifier(n.name) || ts.isPrivateIdentifier(n.name))) {
+      const f = ts.isMethodDeclaration(n) ? n : n.initializer;
+      if (f && (ts.isMethodDeclaration(f) || ts.isArrowFunction(f) || ts.isFunctionExpression(f))) mark(methodAsync, n.name.text, isAsync(f));
+    }
+    ts.forEachChild(n, collect);
+  };
+  collect(sf);
+  // catch 가 마지막에 다시 던지고 그 사이에 return·분기가 없으면 거절이 새어 나가도 결과가 같다.
+  const rethrowOnly = (cc) => {
+    const st = cc.block.statements;
+    return st.length > 0 && ts.isThrowStatement(st[st.length - 1]) && !st.some((x) => ts.isReturnStatement(x) || ts.isIfStatement(x));
+  };
+  const enclosingName = (n) => {
+    for (let p = n.parent; p; p = p.parent) {
+      if (!ts.isFunctionLike(p)) continue;
+      if (p.name && (ts.isIdentifier(p.name) || ts.isPrivateIdentifier(p.name))) return p.name.text;
+      if ((ts.isVariableDeclaration(p.parent) || ts.isPropertyDeclaration(p.parent)) && p.parent.name) return p.parent.name.getText(sf);
+      return null;
+    }
+    return null;
+  };
+  const visit = (n, fnIsAsync, guard) => {
+    if (ts.isFunctionLike(n)) {
+      const a = isAsync(n);
+      ts.forEachChild(n, (c) => visit(c, a, null));
+      return;
+    }
+    if (ts.isTryStatement(n)) {
+      const g = n.catchClause && !rethrowOnly(n.catchClause) ? n.catchClause : null;
+      visit(n.tryBlock, fnIsAsync, g || guard);
+      if (n.catchClause) visit(n.catchClause, fnIsAsync, guard);
+      if (n.finallyBlock) visit(n.finallyBlock, fnIsAsync, guard);
+      return;
+    }
+    if (guard && fnIsAsync && ts.isReturnStatement(n) && n.expression && ts.isCallExpression(n.expression)) {
+      const c = n.expression.expression;
+      let name = null;
+      if (ts.isIdentifier(c) && fnAsync.get(c.text)) name = c.text;
+      else if (ts.isPropertyAccessExpression(c) && c.expression.kind === ts.SyntaxKind.ThisKeyword &&
+               methodAsync.get(c.name.text)) name = `this.${c.name.text}`;
+      // 가드 [FP:return-in-try-retry-recursion]: `return fetchPackument(name, attempt + 1)` 처럼 자기 자신을 다시 부르는 재시도는
+      // 불린 쪽이 같은 try/catch 를 가져 거절을 스스로 처리한다(lexical·fastify·formbricks·directus·react-router·payload, 12-07).
+      if (name && name.replace(/^this\./, "") === enclosingName(n)) name = null;
+      if (name) out.push({ file, line: lineOf(n), name, catchLine: lineOf(guard) });
+    }
+    ts.forEachChild(n, (c) => visit(c, fnIsAsync, guard));
+  };
+  visit(sf, false, null);
 }
 
 // ── finally 가 삼킨 throw: `catch (e) { if (dev) throw e; } finally { return x; }` 에서 finally 의 return·throw 가

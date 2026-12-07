@@ -153,6 +153,16 @@ if (generatedSrc) {
       miss: ["guarded", "noRethrow", "innerTry", "afterFinally"],
     },
     {
+      file: "return-in-try.ts",
+      key: "returnInTry",
+      label: "try 안 await 없는 return",
+      hit: ["loadState", "this.fetchRemote", "this.#fetchCached", "decode"],
+      // awaited 는 return await, rethrows 는 catch 가 다시 던지기만, sync 는 동기 함수, syncCaller 는 바깥 함수가 async 가 아니고,
+      // afterTry 는 return 이 try 밖, innerCallback 은 return 이 안쪽 콜백 소속이다.
+      // this.retry · fetchWithRetry 는 자기 자신을 다시 부르는 재시도다.
+      miss: ["syncRead", "this.retry", "fetchWithRetry"],
+    },
+    {
       file: "self-compare.ts",
       key: "selfCompare",
       label: "같은 식 두 번 비교",
@@ -539,7 +549,7 @@ if (generatedSrc) {
   const emptyTextbook = Object.fromEntries([
     "awaitInForEach", "spreadAccumulator", "regexInLoop", "floatingPromise",
     "loopInvariantIndex", "sharedRefFill", "deepEqualSetOp", "numericSortNoComparator", "emptyCatch",
-    "statefulRegex", "forInArray", "writeOnlyCollection", "discardedPureCall", "indexOfAsBool", "callbackNoReturn", "selfCompare", "asyncInCondition", "finallySwallow",
+    "statefulRegex", "forInArray", "writeOnlyCollection", "discardedPureCall", "indexOfAsBool", "callbackNoReturn", "selfCompare", "asyncInCondition", "finallySwallow", "returnInTry",
   ].map((key) => [key, { count: 0, worst: [] }]));
   const quality = {
     quadratic: { candidateList: [{ file: "src/perf.ts", line: 3, recv: "rows", method: "find" }] },
