@@ -1532,7 +1532,17 @@
    "pr": 19758,
    "createdAt": "2026-12-07T13:31:14Z",
    "status": "waiting"
+  },
+  {
+   "title": "네트워크 실패 시 데이터 매니저 API 호출이 오류 결과 대신 거절됨",
+   "titleEn": "Data manager API calls reject instead of returning an error result when fetch fails",
+   "type": "try 안 await 없는 return (return doFetch() 를 await 없이 반환해 fetch 거절이 catch 의 generateException 을 건너뛴다)",
+   "repo": "HumanSignal/label-studio",
+   "repoLabel": "label-studio · 28.8k★",
+   "pr": 10098,
+   "createdAt": "2026-12-07T14:43:03Z",
+   "status": "waiting"
   }
  ],
- "generatedAt": "2026-12-07T13:36:44.251Z"
+ "generatedAt": "2026-12-07T14:45:35.627Z"
 }

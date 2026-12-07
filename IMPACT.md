@@ -118,6 +118,7 @@ fixearly가 **실제 오픈소스에서 찾아낸 이슈**와 그 결과. 점수
 | `Stripe 구독 누락이 고객 누락으로 표시됨` | [ghost · 56k★](https://github.com/TryGhost/Ghost) | 위치를 진리값으로 (indexOf('customer') 가 -1 일 때도 참이라 엉뚱한 오류에 고객 누락 라벨) | [#33132](https://github.com/TryGhost/Ghost/pull/33132) | ⚪ awaiting review | — |
 | `이미 있는 파일 여러 개를 드롭하면 마지막 것만 덮어씀` | [compiler-explorer · 19.2k★](https://github.com/compiler-explorer/compiler-explorer) | forEach 안 await (forEach(async) 로 덮어쓰기 확인창을 한꺼번에 띄움 — 모달 하나를 공유해 앞의 질문 핸들러가 교체되고 그 Promise 는 영영 안 끝나 파일이 조용히 빠진다) | [#9909](https://github.com/compiler-explorer/compiler-explorer/pull/9909) | ⚪ awaiting review | — |
 | `RN 저장 파일 목록이 항상 비어 있음` | [taro · 37.8k★](https://github.com/NervJS/taro) | forEach 안 await (forEach(async getInfoAsync) 뒤 곧바로 res.fileList 반환 — 게다가 조건이 isDirectory 라 파일이 아니라 폴더만 남겼다) | [#19758](https://github.com/NervJS/taro/pull/19758) | ⚪ awaiting review | — |
+| `네트워크 실패 시 데이터 매니저 API 호출이 오류 결과 대신 거절됨` | [label-studio · 28.8k★](https://github.com/HumanSignal/label-studio) | try 안 await 없는 return (return doFetch() 를 await 없이 반환해 fetch 거절이 catch 의 generateException 을 건너뛴다) | [#10098](https://github.com/HumanSignal/label-studio/pull/10098) | ⚪ awaiting review | — |
 
 ## 규칙
 
