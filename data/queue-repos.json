@@ -181,6 +181,30 @@
     {
       "repo": "copy/v86",
       "note": "2026-10-09 넓히기 스윕: 엔진 후보 버려진 Promise 3 · 외부 56%/1.4일 — 아직 손검증 전"
+    },
+    {
+      "repo": "NervJS/taro",
+      "note": "2026-12-07 스윕: rn getSavedFileList forEach(async) → #19758 제출 · render.ts:374 `Adapters.quickapp === Adapters.quickapp` 는 레거시 transformer-wx · vite-runner tabbar forEach(async) 미검증"
+    },
+    {
+      "repo": "spicetify/cli",
+      "note": "2026-12-07: popupLyrics normalize 의 버린 replace 는 진짜지만 고치면 `-`가 공백이 돼 removeExtraInfo 의 `\\s-\\s` 가 안 걸려 검색어가 나빠진다 — 안 냄"
+    },
+    {
+      "repo": "whyour/qinglong",
+      "note": "2026-12-07: getLastModifyFilePath forEach(async) 는 진짜지만 호출처 0(죽은 코드) — 정리 PR 이라 안 냄"
+    },
+    {
+      "repo": "wanglin2/mind-map",
+      "note": "2026-12-07: 知犀 붙여넣기 자식 이미지가 Promise.all 뒤에 추가되는 경쟁 — 진짜지만 외부 PR 머지가 2025-04 이후 없음"
+    },
+    {
+      "repo": "ionic-team/ionic-framework",
+      "note": "2026-12-07: modal dismissNestedModals forEach(async) — 부모가 자식 dismiss 를 안 기다림. 자식 canDismiss 거절 시 고쳐도 고아가 남아 이득 약함 · 보류"
+    },
+    {
+      "repo": "DIYgod/RSSHub",
+      "note": "2026-12-07: jingzhengu link() 의 search('-') 진리값 — 사이트 서명 역공학 코드라 원본 JS 와 같을 가능성, 안 냄"
     }
   ]
 }

@@ -333,6 +333,7 @@ BLURB = {
     "labring/FastGPT": ("AI 에이전트·지식베이스 빌더", "AI agent and knowledge base builder"),
     "jupyterlab/jupyterlab": ("Jupyter 노트북 IDE", "Jupyter notebook IDE"),
     "compiler-explorer/compiler-explorer": ("godbolt 컴파일러 탐색기", "godbolt compiler explorer"),
+    "NervJS/taro": ("크로스 플랫폼 React 프레임워크", "cross-platform React framework"),
     "outline/outline": ("팀 위키·문서", "team knowledge base"),
     "nocodb/nocodb": ("노코드 DB · Airtable 대안", "no-code database"),
     "novuhq/novu": ("알림 인프라", "notification infrastructure"),
