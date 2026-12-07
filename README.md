@@ -26,10 +26,10 @@ npx fixearly --dir=src
 
 다시 돌리면 직전 실행과 비교해 **신규·유지·해소**를 센다(`.fixearly-sweep.json`). 해소 = 고친 것.
 
-## 규칙 24종
+## 규칙 25종
 
-**정확성 11** — `버려진 Promise` · `forEach 안 await` · `공유 참조 fill` · `숫자 sort 비교자 누락` · `전역 정규식 상태` ·
-`버린 반환값` · `위치를 진리값으로(indexOf)` · `return 없는 콜백` · `같은 식 두 번 비교` · `조건 자리의 async 호출` · `finally 가 삼킨 throw`
+**정확성 12** — `버려진 Promise` · `forEach 안 await` · `공유 참조 fill` · `숫자 sort 비교자 누락` · `전역 정규식 상태` ·
+`버린 반환값` · `위치를 진리값으로(indexOf)` · `return 없는 콜백` · `같은 식 두 번 비교` · `조건 자리의 async 호출` · `finally 가 삼킨 throw` · `try 안 await 없는 return`
 **성능 10** — `O(n²) 배열 조회` · `루프 안 N+1` · `독립 await 직렬화` · `루프 안 파일 읽기` · `루프 불변 인덱스` · `스프레드 누적` · `루프 안 정규식` · `깊은 비교 집합 연산` · `순환 의존` · `렌더 인질`
 **위생 3** — `빈 catch` · `배열에 for...in` · `쓰기만 하는 컬렉션`
 
