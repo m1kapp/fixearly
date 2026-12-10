@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T12:06:33+00:00",
+  "generatedAt": "2026-12-10T12:28:49+00:00",
   "method": "GitHub REST contributors?per_page=1&anon=true; last-page count; commit authors, not unique humans",
   "repos": {
     "Automattic/mongoose": 1136,
@@ -33,7 +33,7 @@
     "gkurt/tegaki": 12,
     "grafana/grafana": 3255,
     "immich-app/immich": 1073,
-    "jupyterlab/jupyterlab": 790,
+    "jupyterlab/jupyterlab": 791,
     "labring/FastGPT": 222,
     "langfuse/langfuse": 249,
     "medusajs/medusa": 594,

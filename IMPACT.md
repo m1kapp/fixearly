@@ -11,7 +11,7 @@ fixearly가 **실제 오픈소스에서 찾아낸 이슈**와 그 결과. 점수
 
 | 발견 | repo | 유형 | PR | 상태 | 점수 |
 |------|------|------|----|------|------|
-| `deleteBulkMetadata N+1` | [immich · 121k★](https://github.com/immich-app/immich) | N+1 (루프 안 순차 DELETE, item당 왕복 1회) | [#30163](https://github.com/immich-app/immich/pull/30163) | ❌ closed | — |
+| `deleteBulkMetadata N+1` | [immich · 121.2k★](https://github.com/immich-app/immich) | N+1 (루프 안 순차 DELETE, item당 왕복 1회) | [#30163](https://github.com/immich-app/immich/pull/30163) | ❌ closed | — |
 | `sync-agent findOne N+1` | [novu · 40.5k★](https://github.com/novuhq/novu) | N+1 (for 루프 안 findOne, 소스 통합당 쿼리 1회) | [#12074](https://github.com/novuhq/novu/pull/12074) | ❌ closed | — |
 | `booking member diff O(n²)` | [cal.com · 50.7k★](https://github.com/calcom/cal.diy) | O(n²) 배열 조회 (루프 안 .some() 선형스캔 4회 → Set) | [#29828](https://github.com/calcom/cal.diy/pull/29828) | ❌ closed | — |
 | `view-widget-upsert O(n²)` | [twenty · 62.1k★](https://github.com/twentyhq/twenty) | O(n²) 배열 조회 (4개 루프서 .find() 키조회 → Map) | [#23231](https://github.com/twentyhq/twenty/pull/23231) | ❌ closed | — |
@@ -120,6 +120,7 @@ fixearly가 **실제 오픈소스에서 찾아낸 이슈**와 그 결과. 점수
 | `RN 저장 파일 목록이 항상 비어 있음` | [taro · 37.8k★](https://github.com/NervJS/taro) | forEach 안 await (forEach(async getInfoAsync) 뒤 곧바로 res.fileList 반환 — 게다가 조건이 isDirectory 라 파일이 아니라 폴더만 남겼다) | [#19758](https://github.com/NervJS/taro/pull/19758) | ⚪ awaiting review | — |
 | `네트워크 실패 시 데이터 매니저 API 호출이 오류 결과 대신 거절됨` | [label-studio · 28.8k★](https://github.com/HumanSignal/label-studio) | try 안 await 없는 return (return doFetch() 를 await 없이 반환해 fetch 거절이 catch 의 generateException 을 건너뛴다) | [#10098](https://github.com/HumanSignal/label-studio/pull/10098) | ⚪ awaiting review | — |
 | `요청 기록 저장 실패가 로그 대신 처리 안 된 거절로 샘` | [bruno · 48.8k★](https://github.com/usebruno/bruno) | try 안 await 없는 return (return this.#updateFiles() 를 await 없이 반환해 SQLite 쓰기 실패가 catch 의 로그·false 를 건너뛴다 — 쌍둥이 runner-exchange 는 잡는다) | [#10122](https://github.com/usebruno/bruno/pull/10122) | ⚪ awaiting review | — |
+| `실행 파일을 못 띄우면 컴파일 결과 전체가 내부 오류로 바뀜` | [compiler-explorer · 19.2k★](https://github.com/compiler-explorer/compiler-explorer) | try 안 await 없는 return (return this.execBinaryMaybeWrapped() 를 await 없이 반환해 실행 실패를 결과로 바꾸는 catch 를 건너뛴다) | [#10034](https://github.com/compiler-explorer/compiler-explorer/pull/10034) | ⚪ awaiting review | — |
 
 ## 규칙
 
