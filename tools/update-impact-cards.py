@@ -661,6 +661,11 @@ RULES = [
      "안에서 난 실패는 아무도 못 본다.",
      "<code>forEach(async …)</code> drops the promise each callback returns. The caller moves on without waiting, "
      "and failures inside go unseen.", "", ""),
+    (("try 안 await 없는 return",), "try 안 await 없는 return", "Return without await in try", "진단", "diagnostic",
+     "async 함수가 <code>try</code> 안에서 프라미스를 <code>await</code> 없이 <code>return</code> 한다. 거절은 함수가 끝난 뒤에 "
+     "나서 바로 아래 <code>catch</code> 를 건너뛴다 — 대체값·로그·에러 변환이 안 돌고 실패가 호출자에게 그대로 샌다.",
+     "An async function returns a promise inside <code>try</code> without <code>await</code>. The rejection lands after the "
+     "function has returned, so the <code>catch</code> right below never runs: no fallback, no logging, no error mapping.", "", ""),
 ]
 
 
@@ -699,6 +704,9 @@ EXAMPLES = {
     "await inside forEach": (
         "ids.forEach(async (id) => {\n  await remove(id);\n});\nlog('done');",
         "for (const id of ids) {\n  await remove(id);\n}\nlog('done');"),
+    "Return without await in try": (
+        "try {\n  return run(cmd);\n} catch (e) {\n  return failed(e);\n}",
+        "try {\n  return await run(cmd);\n} catch (e) {\n  return failed(e);\n}"),
     "Stateful /g regex": (
         "const TAG = /^v\\d+/g;\ntags.filter((t) => TAG.test(t));",
         "const TAG = /^v\\d+/;\ntags.filter((t) => TAG.test(t));"),
