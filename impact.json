@@ -4,7 +4,7 @@
    "title": "deleteBulkMetadata N+1",
    "type": "N+1 (루프 안 순차 DELETE, item당 왕복 1회)",
    "repo": "immich-app/immich",
-   "repoLabel": "immich · 121.2k★",
+   "repoLabel": "immich · 121.3k★",
    "pr": 30163,
    "createdAt": "2026-07-23T15:26:09Z",
    "status": "closed",
@@ -165,7 +165,7 @@
    "title": "resource-mapper schema validation O(n²)",
    "type": "O(n²) (value별 schema.find — id Map으로 O(1))",
    "repo": "n8n-io/n8n",
-   "repoLabel": "n8n · 213.7k★",
+   "repoLabel": "n8n · 213.8k★",
    "pr": 34899,
    "createdAt": "2026-07-24T13:05:42Z",
    "status": "merged",
@@ -496,7 +496,7 @@
    "titleEn": "credential uninstall exits before deletions finish",
    "type": "버려진 Promise (forEach(async) 결과를 기다리지 않아 성공 로그·명령 종료가 삭제보다 먼저 발생 → Promise.all)",
    "repo": "n8n-io/n8n",
-   "repoLabel": "n8n · 213.7k★",
+   "repoLabel": "n8n · 213.8k★",
    "pr": 37047,
    "status": "closed",
    "createdAt": "2026-08-25T15:17:47Z",
@@ -510,7 +510,7 @@
    "titleEn": "credential uninstall exits before deletions finish",
    "type": "버려진 Promise (forEach(async) 결과를 기다리지 않아 성공 로그·명령 종료가 삭제보다 먼저 발생 → Promise.all)",
    "repo": "n8n-io/n8n",
-   "repoLabel": "n8n · 213.7k★",
+   "repoLabel": "n8n · 213.8k★",
    "pr": 40103,
    "status": "merged",
    "createdAt": "2026-10-01T13:44:30Z",
@@ -823,7 +823,7 @@
    "titleEn": "expression unique and set operations deep-compare even primitive arrays pairwise",
    "type": "O(n²) 배열 조회 (lodash isEqual 쌍 비교 — 원시값만 있으면 Set 이 같은 답을 낸다)",
    "repo": "n8n-io/n8n",
-   "repoLabel": "n8n · 213.7k★",
+   "repoLabel": "n8n · 213.8k★",
    "pr": 40311,
    "status": "waiting",
    "createdAt": "2026-10-05T13:39:05Z"
@@ -950,7 +950,7 @@
    "titleEn": "filter-failing re-serializes every extracted test per result",
    "type": "O(n²) 배열 조회 (extractedTests.some(JSON.stringify(...)) — 미매칭 결과 5,000건에서 4.2초 → 21ms)",
    "repo": "promptfoo/promptfoo",
-   "repoLabel": "promptfoo · 28.2k★",
+   "repoLabel": "promptfoo · 28.3k★",
    "pr": 11464,
    "status": "merged",
    "createdAt": "2026-10-08T03:00:51Z",
@@ -994,7 +994,7 @@
    "titleEn": "settings search drops properties nested in object settings",
    "type": "버린 반환값 (acc.concat(재귀 결과) 를 대입 안 함 — 객체 설정 안의 속성 이름·제목이 검색에서 빠진다)",
    "repo": "jupyterlab/jupyterlab",
-   "repoLabel": "jupyterlab · 15.4k★",
+   "repoLabel": "jupyterlab · 15.5k★",
    "pr": 20008,
    "status": "merged",
    "createdAt": "2026-10-08T08:42:59Z",
@@ -1039,7 +1039,7 @@
    "titleEn": "write-only external-id map in three PKI syncs",
    "type": "쓰기만 하는 컬렉션 (ACM·Secrets Manager·Azure Key Vault 동기화의 syncRecordsByExternalId — 채우기만 하고 읽지 않음, Chef 만 씀)",
    "repo": "Infisical/infisical",
-   "repoLabel": "infisical · 33.6k★",
+   "repoLabel": "infisical · 33.7k★",
    "pr": 8536,
    "createdAt": "2026-10-09T05:26:31Z",
    "status": "waiting"
@@ -1542,7 +1542,7 @@
    "titleEn": "Data manager API calls reject instead of returning an error result when fetch fails",
    "type": "try 안 await 없는 return (return doFetch() 를 await 없이 반환해 fetch 거절이 catch 의 generateException 을 건너뛴다)",
    "repo": "HumanSignal/label-studio",
-   "repoLabel": "label-studio · 28.8k★",
+   "repoLabel": "label-studio · 28.9k★",
    "pr": 10098,
    "createdAt": "2026-12-07T14:43:03Z",
    "status": "waiting"
@@ -1565,8 +1565,12 @@
    "repoLabel": "compiler-explorer · 19.2k★",
    "pr": 10034,
    "createdAt": "2026-12-10T12:23:37Z",
-   "status": "waiting"
+   "status": "merged",
+   "release": {
+    "channel": "pending"
+   },
+   "mergedAt": "2026-12-10T17:24:16Z"
   }
  ],
- "generatedAt": "2026-12-10T12:25:37.263Z"
+ "generatedAt": "2026-12-11T05:04:48.119Z"
 }
