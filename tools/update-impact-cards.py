@@ -337,6 +337,7 @@ BLURB = {
     "HumanSignal/label-studio": ("데이터 라벨링 도구", "data labeling tool"),
     "usebruno/bruno": ("오프라인 API 클라이언트", "offline API client"),
     "BerriAI/litellm": ("LLM API 통합 게이트웨이", "unified LLM API gateway"),
+    "keephq/keep": ("알림 관리·AIOps 플랫폼", "alert management and AIOps platform"),
     "outline/outline": ("팀 위키·문서", "team knowledge base"),
     "nocodb/nocodb": ("노코드 DB · Airtable 대안", "no-code database"),
     "novuhq/novu": ("알림 인프라", "notification infrastructure"),
