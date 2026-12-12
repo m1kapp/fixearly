@@ -123,6 +123,7 @@ fixearly가 **실제 오픈소스에서 찾아낸 이슈**와 그 결과. 점수
 | `실행 파일을 못 띄우면 컴파일 결과 전체가 내부 오류로 바뀜` | [compiler-explorer · 19.2k★](https://github.com/compiler-explorer/compiler-explorer) | try 안 await 없는 return (return this.execBinaryMaybeWrapped() 를 await 없이 반환해 실행 실패를 결과로 바꾸는 catch 를 건너뛴다) | [#10034](https://github.com/compiler-explorer/compiler-explorer/pull/10034) | ✅ merged | +1 |
 | `원격 Petals 서버가 생성 실패를 알려도 엉뚱한 NoneType 오류만 보임` | [litellm · 65k★](https://github.com/BerriAI/litellm) | 만들고 던지지 않은 예외 (PetalsError(...) 를 raise 없이 만들어 서버 오류를 삼킨다) | [#58110](https://github.com/BerriAI/litellm/pull/58110) | ⚪ awaiting review | — |
 | `시각 형식이 다르면 알림 담당자가 비어 보임` | [keep · 12.6k★](https://github.com/keephq/keep) | 버린 반환값 (정규화한 시각 문자열을 버리고 datetime 객체로 조회해 담당자를 못 찾는다) | [#7006](https://github.com/keephq/keep/pull/7006) | ⚪ awaiting review | — |
+| `짧은 WPA MIC 가 0으로 채워지지 않아 ICV 가 MIC 로 읽힘` | [impacket · 16.4k★](https://github.com/fortra/impacket) | 버린 반환값 (ljust 로 8바이트 패딩한 결과를 버려 짧은 MIC 가 그대로 저장된다) | [#2417](https://github.com/fortra/impacket/pull/2417) | ⚪ awaiting review | — |
 
 ## 규칙
 

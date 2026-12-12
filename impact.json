@@ -1590,7 +1590,17 @@
    "pr": 7006,
    "createdAt": "2026-12-12T09:14:00Z",
    "status": "waiting"
+  },
+  {
+   "title": "짧은 WPA MIC 가 0으로 채워지지 않아 ICV 가 MIC 로 읽힘",
+   "titleEn": "A short WPA/WPA2 MIC is stored unpadded, so the ICV is read back as MIC",
+   "type": "버린 반환값 (ljust 로 8바이트 패딩한 결과를 버려 짧은 MIC 가 그대로 저장된다)",
+   "repo": "fortra/impacket",
+   "repoLabel": "impacket · 16.4k★",
+   "pr": 2417,
+   "createdAt": "2026-12-12T10:37:25Z",
+   "status": "waiting"
   }
  ],
- "generatedAt": "2026-12-12T09:15:54.890Z"
+ "generatedAt": "2026-12-12T10:40:24.107Z"
 }
