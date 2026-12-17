@@ -40,7 +40,7 @@
    "title": "view-widget-upsert O(n²)",
    "type": "O(n²) 배열 조회 (4개 루프서 .find() 키조회 → Map)",
    "repo": "twentyhq/twenty",
-   "repoLabel": "twenty · 62.3k★",
+   "repoLabel": "twenty · 62.4k★",
    "pr": 23231,
    "createdAt": "2026-07-24T01:00:49Z",
    "closedAt": "2026-07-24T07:31:11Z",
@@ -52,7 +52,7 @@
    "title": "nested relations hydration O(n²)",
    "type": "O(n²) 그룹핑/조회 (부모 레코드마다 관계행 전수 스캔 → Map)",
    "repo": "twentyhq/twenty",
-   "repoLabel": "twenty · 62.3k★",
+   "repoLabel": "twenty · 62.4k★",
    "pr": 23232,
    "createdAt": "2026-07-24T01:48:53Z",
    "closedAt": "2026-07-24T16:25:37Z",
@@ -825,8 +825,11 @@
    "repo": "n8n-io/n8n",
    "repoLabel": "n8n · 214.4k★",
    "pr": 40311,
-   "status": "waiting",
-   "createdAt": "2026-10-05T13:39:05Z"
+   "status": "closed",
+   "createdAt": "2026-10-05T13:39:05Z",
+   "closedAt": "2026-12-17T12:57:44Z",
+   "closedReason": "우리가 닫았다 — 빈 칸 있는 배열에서 unique() 결과가 달라지는 회귀가 있었고, 정리·성능 PR 은 더 내지 않기로 함",
+   "closedReasonEn": "we closed it — it changed unique() for arrays with holes, and we no longer submit performance-only PRs"
   },
   {
    "title": "채우기만 하고 읽지 않는 Map",
@@ -1128,10 +1131,13 @@
    "titleEn": "write-only maps in ER diagram data and dagre graphlib",
    "type": "쓰기만 하는 컬렉션 (ErDB.getData 의 subGraphDB — flowDb 에서 복사, parentDB 만 읽힘 · mermaid-graphlib 의 parents — set·clear 만)",
    "repo": "mermaid-js/mermaid",
-   "repoLabel": "mermaid · 91.5k★",
+   "repoLabel": "mermaid · 91.6k★",
    "pr": 8413,
    "createdAt": "2026-10-09T14:13:52Z",
-   "status": "waiting"
+   "status": "closed",
+   "closedAt": "2026-12-17T12:57:41Z",
+   "closedReason": "우리가 닫았다 — v13 이 이 PR 이 고친 파일 2개를 모두 삭제해 수정 대상이 사라짐",
+   "closedReasonEn": "we closed it — v13 removed both files this PR touched"
   },
   {
    "title": "AI 마크다운 diff 의 쓰기만 하는 Set",
@@ -1610,5 +1616,5 @@
    "engagedAt": "2026-12-16T13:39:53Z"
   }
  ],
- "generatedAt": "2026-12-17T11:23:37.984Z"
+ "generatedAt": "2026-12-17T13:02:02.850Z"
 }
