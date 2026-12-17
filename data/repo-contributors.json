@@ -1,7 +1,8 @@
 {
-  "generatedAt": "2026-12-17T14:48:33+00:00",
+  "generatedAt": "2026-12-17T16:29:10+00:00",
   "method": "GitHub REST contributors?per_page=1&anon=true; last-page count; commit authors, not unique humans",
   "repos": {
+    "APIJSON/APIJSON": 103,
     "Automattic/mongoose": 1146,
     "Automattic/wp-calypso": 1291,
     "BabylonJS/Babylon.js": 833,
@@ -22,6 +23,7 @@
     "angular/angular": 2724,
     "aureuserp/aureuserp": 30,
     "baptisteArno/typebot.io": 94,
+    "binarywang/WxJava": 577,
     "calcom/cal.diy": 989,
     "cline/cline": 357,
     "compiler-explorer/compiler-explorer": 769,
@@ -60,7 +62,7 @@
     "readest/readest": 209,
     "remix-run/react-router": 1380,
     "rgthree/rgthree-comfy": 21,
-    "rollup/rollup": 521,
+    "rollup/rollup": 522,
     "serverless/serverless": 1248,
     "spencermountain/compromise": 140,
     "storybookjs/storybook": 2903,
@@ -73,6 +75,6 @@
     "usebruno/bruno": 515,
     "vercel/turborepo": 750,
     "vitejs/vite": 1407,
-    "withastro/astro": 1295
+    "withastro/astro": 1298
   }
 }

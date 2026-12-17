@@ -340,6 +340,8 @@ BLURB = {
     "keephq/keep": ("알림 관리·AIOps 플랫폼", "alert management and AIOps platform"),
     "fortra/impacket": ("네트워크 프로토콜 파이썬 라이브러리", "Python network protocol library"),
     "aureuserp/aureuserp": ("오픈소스 ERP", "open-source ERP"),
+    "APIJSON/APIJSON": ("JSON 요청으로 쓰는 ORM", "JSON-driven ORM"),
+    "binarywang/WxJava": ("위챗 개발용 자바 SDK", "WeChat Java SDK"),
     "outline/outline": ("팀 위키·문서", "team knowledge base"),
     "nocodb/nocodb": ("노코드 DB · Airtable 대안", "no-code database"),
     "novuhq/novu": ("알림 인프라", "notification infrastructure"),
