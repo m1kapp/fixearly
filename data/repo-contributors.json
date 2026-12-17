@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-12-17T13:04:25+00:00",
+  "generatedAt": "2026-12-17T14:48:33+00:00",
   "method": "GitHub REST contributors?per_page=1&anon=true; last-page count; commit authors, not unique humans",
   "repos": {
     "Automattic/mongoose": 1146,
-    "Automattic/wp-calypso": 1290,
+    "Automattic/wp-calypso": 1291,
     "BabylonJS/Babylon.js": 833,
     "BerriAI/litellm": 2004,
     "Budibase/budibase": 158,
-    "CherryHQ/cherry-studio": 578,
+    "CherryHQ/cherry-studio": 579,
     "DouyinFE/semi-design": 170,
     "HumanSignal/label-studio": 168,
     "Infisical/infisical": 303,
@@ -20,6 +20,7 @@
     "ag-ui-protocol/ag-ui": 201,
     "ajayyy/SponsorBlock": 93,
     "angular/angular": 2724,
+    "aureuserp/aureuserp": 30,
     "baptisteArno/typebot.io": 94,
     "calcom/cal.diy": 989,
     "cline/cline": 357,
@@ -56,10 +57,10 @@
     "payloadcms/payload": 617,
     "pnpm/pnpm": 793,
     "promptfoo/promptfoo": 470,
-    "readest/readest": 208,
+    "readest/readest": 209,
     "remix-run/react-router": 1380,
     "rgthree/rgthree-comfy": 21,
-    "rollup/rollup": 520,
+    "rollup/rollup": 521,
     "serverless/serverless": 1248,
     "spencermountain/compromise": 140,
     "storybookjs/storybook": 2903,
@@ -72,6 +73,6 @@
     "usebruno/bruno": 515,
     "vercel/turborepo": 750,
     "vitejs/vite": 1407,
-    "withastro/astro": 1294
+    "withastro/astro": 1295
   }
 }
