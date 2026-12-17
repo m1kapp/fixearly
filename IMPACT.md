@@ -95,7 +95,7 @@ fixearly가 **실제 오픈소스에서 찾아낸 이슈**와 그 결과. 점수
 | `jdbc: 접두사를 떼는 줄이 아무것도 안 함` | [nocodb · 65.7k★](https://github.com/nocodb/nocodb) | 버린 반환값 (jdbcToXcConfig·jdbcToXcUrl 의 url.replace(/^jdbc:/, '') — jdbc:mysql://… 가 driver jdbc·host mysql 로 파싱됨) | [#14812](https://github.com/nocodb/nocodb/pull/14812) | 🟢 reviewing | — |
 | `모델 정보 창의 Base Model 행이 파일이 없으면 사라짐` | [rgthree-comfy · 3.8k★](https://github.com/rgthree/rgthree-comfy) | 같은 식 두 번 비교 (dialog_info 의 !info.baseModelFile && !info.baseModelFile — baseModel 이었어야) | [#790](https://github.com/rgthree/rgthree-comfy/pull/790) | ⚪ awaiting review | — |
 | `Route53 기존 레코드를 못 찾고 매번 CREATE 를 보냄` | [serverless · 46.9k★](https://github.com/serverless/serverless) | return 없는 콜백 (createRecordIfNotExists 의 ResourceRecordSets.find — 블록 본문이 값을 안 돌려줘 existingRecord 가 늘 undefined) | [#13947](https://github.com/serverless/serverless/pull/13947) | ⚪ awaiting review | — |
-| `벤치마크가 잘못된 type 을 받아도 실패하지 않고 엉뚱한 값을 잼` | [Node.js · 122.5k★](https://github.com/nodejs/node) | 버린 반환값 (fs·webstorage 벤치마크 21곳 default 분기의 new Error('Invalid type') — throw 가 빠져 아무 일도 안 함) | [#66647](https://github.com/nodejs/node/pull/66647) | ✅ merged | +1 |
+| `벤치마크가 잘못된 type 을 받아도 실패하지 않고 엉뚱한 값을 잼` | [Node.js · 122.6k★](https://github.com/nodejs/node) | 버린 반환값 (fs·webstorage 벤치마크 21곳 default 분기의 new Error('Invalid type') — throw 가 빠져 아무 일도 안 함) | [#66647](https://github.com/nodejs/node/pull/66647) | ✅ merged | +1 |
 | `임시 변수 읽기가 무엇과도 같다고 답함` | [angular · 101.6k★](https://github.com/angular/angular) | 같은 식 두 번 비교 (ReadTemporaryExpr.isEquivalent 가 인자를 안 받고 this.xref === this.xref 를 비교 — 다른 임시 변수·NULL 리터럴과도 참) | [#71350](https://github.com/angular/angular/pull/71350) | ❌ closed | — |
 | `gh 가 없어도 릴리즈 스크립트가 attestation 검증을 실행함` | [react · 251.5k★](https://github.com/facebook/react) | 조건 자리의 async 호출 (executableIsAvailable('gh') 를 await 없이 if 에 — Promise 라 늘 참) | [#37855](https://github.com/react/react/pull/37855) | ✅ merged | +1 |
 | `index.html 이 없는 경로에서도 browserHistoryRoot 를 추측해 딥링크가 '/' 로` | [framework7 · 18.8k★](https://github.com/framework7io/framework7) | 위치를 진리값으로 (pathname.indexOf('index.html') 를 그대로 조건에 — 없으면 -1 이라 참) | [#4405](https://github.com/framework7io/framework7/pull/4405) | ✅ merged | +1 |
@@ -125,6 +125,8 @@ fixearly가 **실제 오픈소스에서 찾아낸 이슈**와 그 결과. 점수
 | `시각 형식이 다르면 알림 담당자가 비어 보임` | [keep · 12.6k★](https://github.com/keephq/keep) | 버린 반환값 (정규화한 시각 문자열을 버리고 datetime 객체로 조회해 담당자를 못 찾는다) | [#7006](https://github.com/keephq/keep/pull/7006) | ⚪ awaiting review | — |
 | `짧은 WPA MIC 가 0으로 채워지지 않아 ICV 가 MIC 로 읽힘` | [impacket · 16.4k★](https://github.com/fortra/impacket) | 버린 반환값 (ljust 로 8바이트 패딩한 결과를 버려 짧은 MIC 가 그대로 저장된다) | [#2417](https://github.com/fortra/impacket/pull/2417) | 🟢 reviewing | — |
 | `일련번호로 관리하는 제품의 제조 주문을 완료할 수 없음` | [aureuserp · 12.5k★](https://github.com/aureuserp/aureuserp) | 같은 식 두 번 비교 ($moveLine->id !== $moveLine->id 로 중복 일련번호를 못 찾고, 같은 검사가 없는 열 quantity 를 조회해 완료 때 SQL 오류가 난다) | [#1868](https://github.com/aureuserp/aureuserp/pull/1868) | ⚪ awaiting review | — |
+| `putAll 로 넣은 값이 전부 사라짐` | [APIJSON · 18.4k★](https://github.com/APIJSON/APIJSON) | 뒤집힌 null 검사 (set != null || set.isEmpty() 라서 값이 있으면 바로 끝나고, null 이면 터진다) | [#893](https://github.com/APIJSON/APIJSON/pull/893) | ⚪ awaiting review | — |
+| `카테고리 목록이 없는 응답에서 오류로 중단됨` | [WxJava · 33.2k★](https://github.com/binarywang/WxJava) | 뒤집힌 null 검사 (catListJson != null || !catListJson.isEmpty() 라서 목록이 없으면 null 을 읽는다) | [#4162](https://github.com/binarywang/WxJava/pull/4162) | ⚪ awaiting review | — |
 
 ## 규칙
 

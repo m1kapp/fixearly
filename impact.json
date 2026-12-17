@@ -1240,7 +1240,7 @@
    "titleEn": "Benchmarks silently measure an undefined path for an invalid type",
    "type": "버린 반환값 (fs·webstorage 벤치마크 21곳 default 분기의 new Error('Invalid type') — throw 가 빠져 아무 일도 안 함)",
    "repo": "nodejs/node",
-   "repoLabel": "Node.js · 122.5k★",
+   "repoLabel": "Node.js · 122.6k★",
    "pr": 66647,
    "createdAt": "2026-10-10T18:27:04Z",
    "status": "merged",
@@ -1624,7 +1624,27 @@
    "pr": 1868,
    "createdAt": "2026-12-17T14:43:26Z",
    "status": "waiting"
+  },
+  {
+   "title": "putAll 로 넣은 값이 전부 사라짐",
+   "titleEn": "JSONMap.putAll drops every entry of a non-empty map",
+   "type": "뒤집힌 null 검사 (set != null || set.isEmpty() 라서 값이 있으면 바로 끝나고, null 이면 터진다)",
+   "repo": "APIJSON/APIJSON",
+   "repoLabel": "APIJSON · 18.4k★",
+   "pr": 893,
+   "createdAt": "2026-12-17T16:20:46Z",
+   "status": "waiting"
+  },
+  {
+   "title": "카테고리 목록이 없는 응답에서 오류로 중단됨",
+   "titleEn": "getMinishopCategories throws when the response has no cat_list",
+   "type": "뒤집힌 null 검사 (catListJson != null || !catListJson.isEmpty() 라서 목록이 없으면 null 을 읽는다)",
+   "repo": "binarywang/WxJava",
+   "repoLabel": "WxJava · 33.2k★",
+   "pr": 4162,
+   "createdAt": "2026-12-17T16:22:52Z",
+   "status": "waiting"
   }
  ],
- "generatedAt": "2026-12-17T14:45:59.593Z"
+ "generatedAt": "2026-12-17T16:26:28.755Z"
 }
