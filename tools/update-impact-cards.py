@@ -341,6 +341,7 @@ BLURB = {
     "fortra/impacket": ("네트워크 프로토콜 파이썬 라이브러리", "Python network protocol library"),
     "aureuserp/aureuserp": ("오픈소스 ERP", "open-source ERP"),
     "APIJSON/APIJSON": ("JSON 요청으로 쓰는 ORM", "JSON-driven ORM"),
+    "keon/algorithms": ("파이썬 알고리즘 모음", "Python algorithm collection"),
     "binarywang/WxJava": ("위챗 개발용 자바 SDK", "WeChat Java SDK"),
     "outline/outline": ("팀 위키·문서", "team knowledge base"),
     "nocodb/nocodb": ("노코드 DB · Airtable 대안", "no-code database"),
