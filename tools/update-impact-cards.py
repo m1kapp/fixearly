@@ -656,7 +656,7 @@ RULES = [
      "호출한 쪽은 끝나기 전에 다음 단계로 넘어간다.",
      "An async call with no <code>await</code> and nothing holding the result. Failures vanish, "
      "and the caller moves on before it finishes.", "", ""),
-    (("버린 반환값",), "버린 반환값", "Discarded pure call", "진단", "diagnostic",
+    (("버린 반환값", "만들고 던지지 않은 예외"), "버린 반환값", "Discarded pure call", "진단", "diagnostic",
      "<code>s.replace(…)</code>·<code>arr.concat(…)</code> 를 부르고 결과를 대입하지 않는다. 문자열은 불변이라 "
      "그 줄은 아무것도 안 한다 — 지우려던 줄이 남고, 붙이려던 말이 빠진다.",
      "Calls <code>s.replace(…)</code> or <code>arr.concat(…)</code> and drops the result. Strings are immutable, "
