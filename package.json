@@ -45,7 +45,7 @@
     "impact": "node bin/impact.mjs",
     "pre-pr": "node tools/pre-pr-check.mjs",
     "merge-times": "python3 tools/update-repo-merge-times.py",
-    "cards": "python3 tools/fetch-repo-avatars.py && python3 tools/update-impact-cards.py",
+    "cards": "python3 tools/fetch-repo-avatars.py && python3 tools/fetch-contributor-record.py && python3 tools/update-impact-cards.py",
     "contributors": "python3 tools/fetch-repo-contributors.py",
     "avatars": "python3 tools/fetch-repo-avatars.py",
     "queue": "python3 tools/update-pr-queue.py",
