@@ -24,7 +24,38 @@ npx fixearly --dir=src
 - **맥락 확인** — 성능 후보(O(n²)·순차 await 등). 실제 n 과 호출 간 의존성을 봐야 고칠 가치가 정해진다.
 - **참고** — 빈 catch 처럼 대개 의도적인 것.
 
-다시 돌리면 직전 실행과 비교해 **신규·유지·해소**를 센다(`.fixearly-sweep.json`). 해소 = 고친 것.
+다시 돌리면 직전 실행과 비교해 **신규·유지·해소**를 센다(`.fixearly-sweep.json`). 해소는 직전 검사에서 보이던 후보가 사라졌다는 뜻이다. 파일 삭제나 검사 범위 변경으로도 사라질 수 있다.
+
+## 사내 개선 사례 공유
+
+재검사 결과에 표시된 공유 명령 한 줄로 검토를 요청할 수 있다. 일반 검사와 미리보기는 제보를 보내지 않는다.
+
+### Claude Code · Codex 지침
+
+아래 문단을 프로젝트의 CLAUDE.md 또는 AGENTS.md에 넣는다. [홈페이지](https://fixearly.m1k.app/#community)에서도 복사할 수 있다.
+
+> 수정 전후에 같은 폴더와 옵션으로 fixearly를 실행하고 테스트한다. 재검사 출력의 npx fixearly --share=… --id=… 명령에서 직접 해결한 항목만 남긴다. 이동·삭제로 사라진 항목은 빼고, 남은 게 없으면 중단한다.
+>
+> npx fixearly --share-help로 옵션을 확인한다. 팀이 명시한 업종은 --industry, 수정한 패키지의 의존성과 확장자로 확인한 스택은 --stack에 넣는다. 실제 검증 방법은 --verify, 같은 조건에서 측정한 전후 수치는 --metric에 넣는다. 모르는 값은 생략하고 회사명·경로·코드·고객 정보는 넣지 않는다.
+>
+> 먼저 --dry-run으로 확인한다. 팀이 해당 정보의 외부 공유와 검토 후 공개를 허용한 경우에만 --dry-run을 빼고 한 번 실행한다. 재시도에는 같은 ID를 쓴다.
+
+예시 수치로 미리보기만 실행한다.
+
+```sh
+npx fixearly --share=quadratic:1 --industry=saas --stack=ts-node --verify=benchmark --metric=duration:519.51:6.41:ms --dry-run
+```
+
+업종과 스택은 미리 정한 분류만 받는다. 검증 방법은 수정 전 실패·후 통과한 재현 테스트(test), 벤치마크(benchmark), 운영 지표(production) 중에서 고른다. 수치는 지표명, 수정 전, 수정 후, 단위 순서다. 예를 들어 `--metric=queries:10:1:count`는 쿼리가 10회에서 1회로 줄었다는 뜻이다. 수치가 없으면 생략한다.
+
+공유 명령은 규칙별 건수, 임의 접수 ID, 공개 동의와 지정한 선택 정보만 전송한다. 접속 기록은 호스팅 서비스에 남을 수 있다. 검토 후 승인한 사례만 홈페이지에 공개한다.
+
+### 운영 및 검토
+
+`npm run dev`로 로컬에서 실행하면 테스트 접수는 홈 디렉터리의 `.fixearly/pending/`에만 저장된다. 로컬 파일은 테스트 후 직접 삭제한다.
+운영 서버는 Redis REST 저장소의 `KV_REST_API_URL`, `KV_REST_API_TOKEN`을 운영 환경에만 설정한다. 미설정 시 비공개 요청은 503으로 거절한다. 저장소는 다른 프로젝트와 함께 쓰며 키는 `fixearly:pending:` 접두사로 구분한다. POST /api/reports 는 호스팅 방화벽에서 IP당 10분에 5회로 제한한다.
+`fixearly:pending:*` 항목은 30일 뒤 만료되며 같은 접수 ID는 최초 내용만 저장한다. 검토할 값 하나를 JSON으로 내보내 `node tools/report-draft.mjs < report.json`으로 카드 초안을 만든다.
+내용과 공개 동의를 확인한 뒤 승인한 초안만 `thanks.json`의 reports에 추가하고 `python3 tools/update-impact-cards.py`로 반영한다. 검토가 끝난 원본은 보관함에서 지운다. 숫자 issue는 공개 GitHub 이슈, 문자열 issue는 비공개 접수의 중복 방지용 ID다. OSS 머지 수에는 합산하지 않는다.
 
 ## 규칙 25종
 

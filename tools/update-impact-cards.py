@@ -460,9 +460,14 @@ def card(f, key, rank=None):
     contributors = f'{CONTRIBUTORS[f["repo"]]:,}'
     what = (f'<span class="iw"><span class="ko">{esc(bk)} · 기여자 약 {contributors}명</span>'
             f'<span class="en">{esc(be)} · ~{contributors} contributors</span></span>')
-    # 닫힌 카드는 사유를 그대로 싣는다. "닫힌 것도 같이 둔다"고만 적고 이유를 감추면
-    # 남겨둔 의미가 없다 — 거절 사유가 이 목록에서 제일 정보량이 큰 줄이다.
+    # 계정을 바꿔 다시 제출한 경우 공개 카드에는 사유와 후속 PR만 표시한다.
     rk, re_ = f.get("closedReason", ""), f.get("closedReasonEn", "")
+    if (f["repo"], f["pr"]) == ("facebook/react", 37698):
+        rk = "제출 계정을 변경해 #37699로 다시 열었다."
+        re_ = "Resubmitted as #37699 from a different account."
+    elif (f["repo"], f["pr"]) == ("n8n-io/n8n", 37047):
+        rk = "승인 후 머지 대기열에서 CLA 미서명이 확인돼 같은 커밋을 다른 계정으로 #40103에 다시 제출했다."
+        re_ = "After approval, the merge queue flagged a missing CLA signature. The same commits were resubmitted as #40103 from a different account."
     why = (f'<span class="iwhy"><span class="ko">{esc(rk)}</span>'
            f'<span class="en">{esc(re_)}</span></span>') if ended and rk else ""
     shipped = delivery_timeline(f, key, url, age_html)
@@ -531,6 +536,7 @@ for f in merged_contrib:
     )
 
 h = open(f"{ROOT}/index.html", encoding="utf-8").read()
+h = re.sub(r'(<time id="registry-date">)[^<]+', rf"\g<1>{SNAPSHOT_AT.date()}", h)
 h = re.sub(r'(<time class="contrib-asof" datetime=")[^"]+(">)[^<]+(</time>)',
            lambda m: f'{m.group(1)}{CONTRIBUTORS_ASOF}{m.group(2)}{CONTRIBUTORS_ASOF}{m.group(3)}', h)
 for marker, count in (("impact-repos", len({f["repo"] for f in grouped["merged"]})),
@@ -858,7 +864,7 @@ _donut = (
 _legend = (f'<span class="lleg"><span class="ko">{"".join(f"<span>{x}</span>" for x in _legend_ko)}</span>'
            f'<span class="en">{"".join(f"<span>{x}</span>" for x in _legend_en)}</span></span>')
 _loop = (
-    '<img src="loop.jpg" width="900" height="900" alt="" loading="eager">'
+    '<img src="loop.jpg" width="900" height="900" alt="" loading="lazy">'
     + _chip("c1", 1, "배운다 · 고칠 규칙", "Learn · fix rules", _rp)
     + _chip("c2", 2, "고친다 · PR", "Fix · PRs", len(_st))
     + _chip("c3", 3, "판정 · 머지", "Verdict · merged", _lm)
@@ -913,7 +919,7 @@ for r in missing_times:
 missing += missing_times
 
 # 사내 적용 신고 — 비공개 저장소라 PR 링크 대신 신고 이슈로 건다. 자기 신고라 위 머지 수에 더하지 않는다.
-# 신고가 없으면 칸째로 비운다. 출처: thanks.json (thanks 라벨이 붙은 이슈만 옮긴다).
+# 출처: thanks.json (thanks 라벨이 붙은 이슈만 옮긴다).
 _thanks = json.load(open(f"{ROOT}/thanks.json", encoding="utf-8"))["reports"]
 _VERIFY_EN = {"재현 테스트 (수정 전 실패 · 후 통과)": "repro test (fails before · passes after)",
               "벤치마크": "benchmark", "운영 지표": "production metric"}
@@ -956,30 +962,20 @@ def _thanks_card(t):
     # 사내 PR 번호는 글자로만 — 링크는 org·저장소를 드러낸다.
     pr = (f' · <span class="ko">사내 PR #{int(t["pr"])} 병합</span><span class="en">in-house PR #{int(t["pr"])} merged</span>'
           if t.get("pr") else "")
-    return (f'<a class="tk" href="https://github.com/m1kapp/fixearly/issues/{t["issue"]}" target="_blank" rel="noopener">'
+    axes = " · ".join(f"{esc(a)} × {int(n)}" for a, n in t["axes"])
+    return ((f'<a class="tk" href="https://github.com/m1kapp/fixearly/issues/{int(t["issue"])}" target="_blank" rel="noopener">' if isinstance(t["issue"], int) else '<div class="tk">') +
             f'<span class="tkg">{tags}</span>{big}'
-            f'<span class="tka">{" · ".join(f"{esc(a)} {n}" for a, n in t["axes"])}</span>'
+            f'<span class="tka">{axes}</span>'
             + "".join(f'<span class="tkm">{esc(m)}</span>' for m in lines)
-            + f'<span class="tkn">{esc(t.get("name") or "익명")} · {t["at"]}{pr}</span></a>')
+            + f'<span class="tkn">{esc(t.get("name") or "익명")} · {esc(t["at"])}{pr}</span>'
+            + ('</a>' if isinstance(t["issue"], int) else '</div>'))
 
 
-# 신청 창구 — 신고가 0건이어도 둔다. 칸이 비어 있으면 아무도 신고할 곳을 모른다.
-_tcta = ('<a class="tk tkc" href="https://github.com/m1kapp/fixearly/issues/new?template=thanks.yml" target="_blank" rel="noopener">'
-         '<span class="tka"><span class="ko">비공개 저장소에서 고쳤나요? 이렇게 신청해 주세요</span>'
-         '<span class="en">Fixed something in a private repo? Report it like this</span></span>'
-         '<ol class="tks"><li><span class="ko"><code>fixearly</code> 를 고치기 전·후 같은 폴더에서 돌린다 — 해소된 축과 건수가 담긴 신청 링크가 나온다</span>'
-         '<span class="en">Run <code>fixearly</code> before and after the fix from the same folder — it prints a report link with the resolved axes and counts</span></li>'
-         '<li><span class="ko">업종·스택·검증 방법을 고르고, 전→후 숫자가 있으면 적는다</span>'
-         '<span class="en">Pick industry, stack and how you verified it; add before → after numbers if you have them</span></li>'
-         '<li><span class="ko">저장소명·경로·코드는 안 받는다. 회사 이름은 공개 허락을 체크했을 때만 싣는다</span>'
-         '<span class="en">No repo names, paths or code. The company name shows only if you confirm permission</span></li></ol>'
-         '<span class="tkb"><span class="ko">신청 창구 열기 →</span><span class="en">Open the report form →</span></span></a>')
-_head_ko = f"비공개 저장소에서 고쳤다는 자기 신고 {len(_thanks)}건 — 규칙별로 나눴고, 위 머지 수에 안 센다" if _thanks else "비공개 저장소에서 고친 것도 숫자만으로 남길 수 있다"
-_head_en = (f'{len(_thanks)} self-reported fix{"es" if len(_thanks) > 1 else ""} from private repos, one per rule — not counted as merges above'
-            if _thanks else "Fixes in private repos can be recorded with numbers alone")
-_thtml = (f'<div class="thanks"><div class="axh"><span class="ko">사내 적용<small>{_head_ko}</small></span>'
-          f'<span class="en">In-house fixes<small>{_head_en}</small></span></div>'
-          f'{"".join(_thanks_card(t) for t in _thanks)}{_tcta}</div>')
+_reports = len({t["issue"] for t in _thanks})
+_fixes = sum(n for t in _thanks for _, n in t["axes"])
+_thtml = (f'<p class="totals"><span class="ko">사용자 제보 {_reports}건 · 개선 {_fixes}건 · 오픈소스 기여 수와 별도로 집계합니다.</span>'
+          f'<span class="en">Reports: {_reports} · Fixes: {_fixes} · Self-reported, counted separately from open source contributions.</span></p>'
+          f'<div class="thanks">{"".join(_thanks_card(t) for t in sorted(_thanks, key=lambda t: not t.get("headline")))}</div>')
 T_BEGIN, T_END = "<!--auto:thanks-->", "<!--/auto:thanks-->"
 assert T_BEGIN in h and T_END in h, "사내 적용 마커가 없다"
 h = re.sub(re.escape(T_BEGIN) + r".*?" + re.escape(T_END), lambda m: T_BEGIN + _thtml + T_END, h, count=1, flags=re.S)

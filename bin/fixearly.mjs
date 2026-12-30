@@ -16,9 +16,19 @@ import fs from "fs";
 import path from "path";
 import { createRequire } from "module";
 import { execFileSync } from "child_process";
-import { buildSweepDecision, sweepConsoleLines, thanksUrl } from "./sweep.mjs";
+import { buildSweepDecision, sweepConsoleLines, shareCounts } from "./sweep.mjs";
 
 const args = process.argv.slice(2);
+if (args.includes("--share-help")) {
+  console.log((await import("./share.mjs")).usage);
+  process.exit(0);
+}
+if (args.some(arg => arg === "--share" || arg.startsWith("--share="))) {
+  const { sendReport } = await import("./share.mjs");
+  try { await sendReport(args); }
+  catch (error) { console.error(error.message); process.exit(1); }
+  process.exit(0);
+}
 const getFlag = (name) => {
   const found = args.find((a) => a.startsWith(`--${name}=`));
   return found ? found.split("=")[1] : undefined;
@@ -2401,8 +2411,15 @@ catch { /* 읽기 전용 환경에서도 결과는 낸다 */ }
 console.log(`  ${files.length}개 파일 · 코드 ${codeLines.toLocaleString()}줄\n`);
 for (const line of sweepConsoleLines(sweep, wantAll ? Infinity : 20)) console.log(line);
 if (!wantAll && sweep.candidates.length > 20) console.log(`    … 외 ${sweep.candidates.length - 20}개 (--all 로 전체)`);
-const thanks = thanksUrl(sweep);
-if (thanks) console.log(`\n  고친 게 있다면 숫자만 남겨 주세요 (코드·경로는 안 들어갑니다):\n    ${thanks}`);
+const counts = shareCounts(sweep);
+if (counts) {
+  const { randomUUID } = await import("node:crypto");
+  const languages = new Set(sweep.resolved.map(({file}) => /\.[cm]?tsx?$/i.test(file) ? "ts" : /\.[cm]?jsx?$/i.test(file) ? "js" : ""));
+  const stack = languages.size === 1 && [...languages][0] ? " --stack="+[...languages][0] : "";
+  console.log(`\n  직접 고친 건수와 스택을 확인하세요. 업종·검증·수치 옵션은 --share-help로 확인합니다.
+  외부 공유 및 검토 후 공개에 동의할 때만 실행하세요. 미리보기는 --dry-run 추가.
+    npx fixearly --share=${counts} --id=${randomUUID()}${stack}`);
+}
 
 if (wantMine) {
   const list = quality.quadratic.candidateList || [];
