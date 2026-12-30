@@ -673,6 +673,14 @@ RULES = [
      "나서 바로 아래 <code>catch</code> 를 건너뛴다 — 대체값·로그·에러 변환이 안 돌고 실패가 호출자에게 그대로 샌다.",
      "An async function returns a promise inside <code>try</code> without <code>await</code>. The rejection lands after the "
      "function has returned, so the <code>catch</code> right below never runs: no fallback, no logging, no error mapping.", "", ""),
+    # 엔진 규칙이 아니다 — 2026-12 정규식 원형 스윕(Java·Python 등)으로 찾았다. 꼬리표를 "진단"으로 올리려면 엔진에 먼저 넣는다.
+    (("뒤집힌 null 검사",), "뒤집힌 null 검사", "Inverted null check", "원형", "prototype",
+     "<code>x != null || x.isEmpty()</code>·<code>x == null &amp;&amp; x.f()</code> 처럼 null 검사를 잇는 연산자가 뒤바뀐 자리. "
+     "값이 있으면 뒤쪽을 보지도 않고 끝나고, null 이면 바로 그 뒤쪽에서 터진다.",
+     "A null check joined with the wrong operator — <code>x != null || x.isEmpty()</code>, <code>x == null &amp;&amp; x.f()</code>. "
+     "With a value the second half never runs; with null, the second half is what throws.",
+     "Java·Python 저장소를 정규식 원형으로 훑어 찾았다. CLI 에는 아직 없다.",
+     "Found by a regex prototype swept over Java and Python repos — not in the CLI yet."),
 ]
 
 
@@ -717,6 +725,9 @@ EXAMPLES = {
     "Stateful /g regex": (
         "const TAG = /^v\\d+/g;\ntags.filter((t) => TAG.test(t));",
         "const TAG = /^v\\d+/;\ntags.filter((t) => TAG.test(t));"),
+    "Inverted null check": (
+        "if (items != null || items.isEmpty()) {\n  return;\n}\nstore.putAll(items);",
+        "if (items == null || items.isEmpty()) {\n  return;\n}\nstore.putAll(items);"),
 }
 
 
