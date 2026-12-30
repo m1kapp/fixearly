@@ -53,7 +53,7 @@ npx fixearly --share=quadratic:1 --industry=saas --stack=ts-node --verify=benchm
 ### 운영 및 검토
 
 `npm run dev`로 로컬에서 실행하면 테스트 접수는 홈 디렉터리의 `.fixearly/pending/`에만 저장된다. 로컬 파일은 테스트 후 직접 삭제한다.
-운영 서버는 전용 Redis REST 저장소의 `KV_REST_API_URL`, `KV_REST_API_TOKEN`을 서버 환경에만 설정한다. 미설정 시 비공개 요청은 503으로 거절한다. 공개 전 호스팅에서 POST /api/reports 요청량을 제한한다.
+운영 서버는 Redis REST 저장소의 `KV_REST_API_URL`, `KV_REST_API_TOKEN`을 운영 환경에만 설정한다. 미설정 시 비공개 요청은 503으로 거절한다. 저장소는 다른 프로젝트와 함께 쓰며 키는 `fixearly:pending:` 접두사로 구분한다. POST /api/reports 는 호스팅 방화벽에서 IP당 10분에 5회로 제한한다.
 `fixearly:pending:*` 항목은 30일 뒤 만료되며 같은 접수 ID는 최초 내용만 저장한다. 검토할 값 하나를 JSON으로 내보내 `node tools/report-draft.mjs < report.json`으로 카드 초안을 만든다.
 내용과 공개 동의를 확인한 뒤 승인한 초안만 `thanks.json`의 reports에 추가하고 `python3 tools/update-impact-cards.py`로 반영한다. 검토가 끝난 원본은 보관함에서 지운다. 숫자 issue는 공개 GitHub 이슈, 문자열 issue는 비공개 접수의 중복 방지용 ID다. OSS 머지 수에는 합산하지 않는다.
 
