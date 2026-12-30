@@ -170,7 +170,7 @@ body:has(#viewer[open]){overflow:hidden}
  .wordmark img{width:29px;height:29px}
  .git{font-size:13px;padding:8px;gap:5px}
  .git span{display:none}
- .eyebrow{font-size:10.5px}
+
  .step p.lead{font-size:15px}
  .actions{gap:9px}
  #viewer img{min-width:850px}
@@ -204,3 +204,15 @@ body:has(#viewer[open]){overflow:hidden}
 #agent-guide{margin:18px 0;padding:15px 20px;border:1px solid #ced9ff;border-radius:12px;background:#eef2ff}
 #agent-guide summary{cursor:pointer;font-weight:680;color:#203b93}
 #agent-guide button{cursor:pointer;border:0;border-radius:8px;background:#17213b;color:#fff;font:inherit;padding:7px 13px;margin-right:8px}
+
+/* 손가락으로 누르는 영역만 넓힌다. 보이는 크기와 배치는 그대로 둔다. */
+.refs a,.all,.by,.release-version,.logo,.ifbtn,.more summary,#agent-guide summary{position:relative}
+:is(.refs a,.all,.by,.release-version,.logo,.ifbtn,.more summary,#agent-guide summary):after{content:"";position:absolute;inset:-11px -4px}
+.by:after{inset-block:-13px}
+:is(.logo,.release-version,.more summary,#agent-guide summary):after{inset-block:-9px}
+@media(max-width:700px){
+ /* 코드는 옆으로 미는 대신 접는다. 좁은 화면에서 잘린 줄은 읽히지 않는다. */
+ #how pre,.axx pre{white-space:pre-wrap;overflow-wrap:anywhere}
+ .eyebrow,.axt,.axr .axc .cn small,.ic .iship-step .age,.iship-step .rate{font-size:11px}
+ .ic .iw,.iship{font-size:11.5px}
+}
