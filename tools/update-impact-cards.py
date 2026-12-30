@@ -537,6 +537,28 @@ for f in merged_contrib:
 
 h = open(f"{ROOT}/index.html", encoding="utf-8").read()
 h = re.sub(r'(<time id="registry-date">)[^<]+', rf"\g<1>{SNAPSHOT_AT.date()}", h)
+# 상단 "개인 기여 기록" 숫자 — 손으로 적으면 다음 머지에서 어긋난다. GitHub 검색 스냅샷
+# (tools/fetch-contributor-record.py)으로 채운다. impact.json 과 범위가 달라 거기서 세지 않는다.
+_rec = json.load(open(f"{ROOT}/data/contributor-record.json", encoding="utf-8"))
+_landed = [f for f in findings if f.get("landedIn")]
+assert {f["repo"] for f in _landed} <= {"nodejs/node"}, "별도 반영 문구가 Node.js 만 가정한다 — 문구부터 고쳐라"
+_rec_repos = len(_rec["mergedRepos"])
+_rec_projects = len(set(_rec["mergedRepos"]) | {f["repo"] for f in _landed})
+_rec_contribs = _rec["merged"] + len(_landed)
+_rec_day = dt.datetime.fromisoformat(_rec["generatedAt"]).astimezone(dt.timezone(dt.timedelta(hours=9)))
+_ledger = (f'<span class="ko">외부 공개 PR {_rec["total"]}건 중 {_rec_repos}개 저장소에 {_rec["merged"]}건 머지 · '
+           f'Node.js 별도 반영 {len(_landed)}건 · {_rec_day:%Y.%m.%d} 기준</span>'
+           f'<span class="en">{_rec["total"]} public external PRs · {_rec["merged"]} merged across {_rec_repos} repositories · '
+           f'{len(_landed)} landed separately in Node.js · {_rec_day:%b} {_rec_day.day}, {_rec_day.year}</span>')
+for pattern, value, times in (
+        (r'(content="fixearly — )\d+(개 오픈소스에)', _rec_projects, 2),
+        (r'(<h1 class="ko">)\d+(개 오픈소스에)', _rec_projects, 1),
+        (r'(<h1 class="en">Lessons from<br>)\d+( open source)', _rec_projects, 1),
+        (r'(오픈소스 기여 <em>)\d+(건</em>)', _rec_contribs, 1),
+        (r'(<h2 class="en"><em>)\d+(</em> open-source contributions)', _rec_contribs, 1),
+        (r'(<div class="ledger">\s*)<span class="ko">.*?</span><span class="en">.*?</span>()', _ledger, 1)):
+    h, changed = re.subn(pattern, lambda m: f"{m.group(1)}{value}{m.group(2)}", h, flags=re.S)
+    assert changed == times, pattern
 h = re.sub(r'(<time class="contrib-asof" datetime=")[^"]+(">)[^<]+(</time>)',
            lambda m: f'{m.group(1)}{CONTRIBUTORS_ASOF}{m.group(2)}{CONTRIBUTORS_ASOF}{m.group(3)}', h)
 for marker, count in (("impact-repos", len({f["repo"] for f in grouped["merged"]})),
@@ -634,7 +656,7 @@ RULES = [
      "호출한 쪽은 끝나기 전에 다음 단계로 넘어간다.",
      "An async call with no <code>await</code> and nothing holding the result. Failures vanish, "
      "and the caller moves on before it finishes.", "", ""),
-    (("버린 반환값",), "버린 반환값", "Discarded pure call", "진단", "diagnostic",
+    (("버린 반환값", "만들고 던지지 않은 예외"), "버린 반환값", "Discarded pure call", "진단", "diagnostic",
      "<code>s.replace(…)</code>·<code>arr.concat(…)</code> 를 부르고 결과를 대입하지 않는다. 문자열은 불변이라 "
      "그 줄은 아무것도 안 한다 — 지우려던 줄이 남고, 붙이려던 말이 빠진다.",
      "Calls <code>s.replace(…)</code> or <code>arr.concat(…)</code> and drops the result. Strings are immutable, "
