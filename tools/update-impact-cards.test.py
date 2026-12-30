@@ -25,9 +25,14 @@ class ImpactCardTimeTest(unittest.TestCase):
         reports = json.loads((ROOT / "thanks.json").read_text(encoding="utf-8"))["reports"]
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         block = re.search(r"<!--auto:thanks-->(.*?)<!--/auto:thanks-->", html, re.S).group(1)
-        cards = re.findall(r'<a class="tk" .*?</a>', block)
+        cards = re.findall(r'<(?:a|div) class="tk".*?</(?:a|div)>', block)
         self.assertEqual(len(cards), len(reports))
-        self.assertIn('class="tk tkc" href="https://github.com/m1kapp/fixearly/issues/new?template=thanks.yml"', block)
+        self.assertIn('id="agent-guide"', html)
+        self.assertNotIn('id="report"', html)
+        self.assertIn('--industry', html)
+        self.assertIn(f'사용자 제보 {len({r["issue"] for r in reports})}건', block)
+        self.assertIn(f'개선 {sum(n for r in reports for _, n in r["axes"])}건', block)
+        reports.sort(key=lambda r: not r.get("headline"))
         for report, card in zip(reports, cards):
             with self.subTest(issue=report["issue"]):
                 verified = report.get("headline") and report.get("verify") not in (None, "없음")
@@ -36,7 +41,7 @@ class ImpactCardTimeTest(unittest.TestCase):
                     self.assertIn(report["industry"], card)
                 if report.get("pr"):
                     self.assertIn(f'사내 PR #{report["pr"]} 병합', card)
-                    self.assertEqual(card.count("href="), 1)
+                    self.assertEqual(card.count("href="), int(isinstance(report["issue"], int)))
 
     def test_merged_pr_can_await_release(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")

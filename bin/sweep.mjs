@@ -141,12 +141,11 @@ export function sweepConsoleLines(sweep, limit = 5) {
   return lines;
 }
 
-// 지난 실행엔 있었는데 이번엔 사라진 후보 = 고친 것. 비공개 저장소에서도 숫자만은 남길 수 있게
-// 축별 건수를 채운 신고 링크를 만든다. 경로·코드는 넣지 않는다.
-export function thanksUrl(sweep) {
-  const byLabel = new Map();
-  for (const item of sweep?.resolved || []) byLabel.set(item.label, (byLabel.get(item.label) || 0) + 1);
-  if (!byLabel.size) return null;
-  const axes = [...byLabel].map(([label, n]) => `${label} ${n}`).join("\n");
-  return `https://github.com/m1kapp/fixearly/issues/new?template=thanks.yml&axes=${encodeURIComponent(axes)}`;
+// Only rule IDs and counts go in the command. Never copy labels or paths from a saved sweep.
+export function shareCounts(sweep) {
+  const counts = new Map();
+  for (const {axis} of sweep?.resolved || []) {
+    if (Object.hasOwn(RULES, axis)) counts.set(axis, (counts.get(axis) || 0) + 1);
+  }
+  return [...counts].map(([id,n]) => id+":"+n).join(",");
 }

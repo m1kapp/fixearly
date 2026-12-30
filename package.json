@@ -9,6 +9,8 @@
   "files": [
     "bin/fixearly.mjs",
     "bin/sweep.mjs",
+    "bin/share.mjs",
+    "assets/report-data.mjs",
     "bin/deps-audit.mjs"
   ],
   "keywords": [
@@ -38,8 +40,8 @@
     "access": "public"
   },
   "scripts": {
-    "dev": "python3 -m http.server 4173",
-    "test": "node bin/selftest.mjs && node bin/impact.mjs --selftest && node tools/test-deps-audit.mjs && python3 tools/check-false-positives.py && python3 tools/fetch-repo-contributors.py --selftest && python3 tools/fetch-repo-contributors.py --check && python3 tools/update-impact-cards.test.py && python3 tools/update-impact-cards.py --check && python3 tools/update-pr-queue.py --check",
+    "dev": "node tools/preview.mjs",
+    "test": "node bin/selftest.mjs && node tools/test-reports.mjs && node bin/impact.mjs --selftest && node tools/test-deps-audit.mjs && python3 tools/check-false-positives.py && python3 tools/fetch-repo-contributors.py --selftest && python3 tools/fetch-repo-contributors.py --check && python3 tools/update-impact-cards.test.py && python3 tools/update-impact-cards.py --check && python3 tools/update-pr-queue.py --check",
     "impact": "node bin/impact.mjs",
     "pre-pr": "node tools/pre-pr-check.mjs",
     "merge-times": "python3 tools/update-repo-merge-times.py",
