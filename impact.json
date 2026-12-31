@@ -1697,6 +1697,16 @@
    ]
   },
   {
+   "title": "S3 파일 하나가 실패하면 나머지도 안 받음",
+   "titleEn": "One failed S3 object ends the whole template download",
+   "type": "묶음 중간에 나간 return (downloadToFile 이 실패하면 객체 루프에서 return 해 버킷의 남은 템플릿을 받지 않는다 — #9403 리뷰에서 따로 내라고 했다)",
+   "repo": "projectdiscovery/nuclei",
+   "repoLabel": "nuclei · 34.2k★",
+   "pr": 9409,
+   "createdAt": "2026-12-31T13:32:24Z",
+   "status": "waiting"
+  },
+  {
    "title": "유저스크립트에서 끈 설정이 저장되지 않음",
    "titleEn": "Settings turned off or cleared are not saved in the userscript",
    "type": "forEach 안 await (저장이 끝나기 전에 set 이 끝나고, value && 조건이 false·빈 값 저장을 건너뛴다)",
@@ -1730,5 +1740,5 @@
    "status": "waiting"
   }
  ],
- "generatedAt": "2026-12-31T13:17:55.255Z"
+ "generatedAt": "2026-12-31T13:34:24.417Z"
 }
