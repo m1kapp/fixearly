@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-31T00:58:34+00:00",
+  "generatedAt": "2026-12-31T13:17:58+00:00",
   "query": "is:pr author:irontaek is:public -user:irontaek -org:m1kapp",
   "total": 124,
-  "merged": 66,
+  "merged": 67,
   "mergedRepos": [
     "APIJSON/APIJSON",
     "Automattic/wp-calypso",
@@ -31,6 +31,7 @@
     "harlan-zw/nuxt-seo",
     "jupyterlab/jupyterlab",
     "medusajs/medusa",
+    "micro/go-micro",
     "mikro-orm/mikro-orm",
     "n8n-io/n8n",
     "nocodb/nocodb",
