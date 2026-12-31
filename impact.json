@@ -245,7 +245,7 @@
    "titleEn": "eval dataset item re-read",
    "type": "중복 쿼리 (변수마다 동일 WHERE 로 같은 행 재조회 → 컬럼 합쳐 1회)",
    "repo": "langfuse/langfuse",
-   "repoLabel": "langfuse · 39.2k★",
+   "repoLabel": "langfuse · 39.3k★",
    "pr": 15585,
    "createdAt": "2026-07-29T14:13:47Z",
    "status": "closed",
@@ -636,7 +636,7 @@
    "titleEn": "write-only collections in React Compiler passes",
    "type": "쓰기만 하는 컬렉션 (propagateNonNull 의 terminalPreds Set · alignReactiveScopesToBlockScopesHIR 의 placeScopes Map — 기록만 하고 읽지 않음)",
    "repo": "facebook/react",
-   "repoLabel": "react · 251.7k★",
+   "repoLabel": "react · 251.8k★",
    "pr": 37698,
    "createdAt": "2026-09-27T06:18:39Z",
    "status": "closed",
@@ -649,7 +649,7 @@
    "titleEn": "write-only collections in React Compiler passes",
    "type": "쓰기만 하는 컬렉션 (propagateNonNull 의 terminalPreds Set · alignReactiveScopesToBlockScopesHIR 의 placeScopes Map — 기록만 하고 읽지 않음)",
    "repo": "facebook/react",
-   "repoLabel": "react · 251.7k★",
+   "repoLabel": "react · 251.8k★",
    "pr": 37699,
    "createdAt": "2026-09-27T06:31:18Z",
    "status": "merged",
@@ -1052,7 +1052,7 @@
    "titleEn": "three maps filled but never read",
    "type": "쓰기만 하는 컬렉션 (op-log 검증 projectTaskMap · sync-md mdById · doc-mode lastWrittenTitles — 주석은 echo 판별용이라는데 읽는 곳 0)",
    "repo": "super-productivity/super-productivity",
-   "repoLabel": "super-productivity · 25k★",
+   "repoLabel": "super-productivity · 25.1k★",
    "pr": 10607,
    "createdAt": "2026-10-09T07:20:25Z",
    "status": "merged",
@@ -1270,7 +1270,7 @@
    "titleEn": "Release script runs gh attestation verify even when gh is missing",
    "type": "조건 자리의 async 호출 (executableIsAvailable('gh') 를 await 없이 if 에 — Promise 라 늘 참)",
    "repo": "facebook/react",
-   "repoLabel": "react · 251.7k★",
+   "repoLabel": "react · 251.8k★",
    "pr": 37855,
    "createdAt": "2026-10-14T23:58:04Z",
    "status": "merged",
@@ -1326,7 +1326,7 @@
    "titleEn": "Preloaded segments that differ only in end time are treated as duplicates",
    "type": "같은 식 두 번 비교 (checkForPreloadedSegment 가 s.segment[1] === s.segment[1] 로 끝 시간을 자기와 비교 — 시작만 같으면 중복으로 보고 버린다)",
    "repo": "ajayyy/SponsorBlock",
-   "repoLabel": "SponsorBlock · 14.4k★",
+   "repoLabel": "SponsorBlock · 14.5k★",
    "pr": 2572,
    "createdAt": "2026-10-18T15:06:20Z",
    "status": "merged",
@@ -1350,7 +1350,7 @@
    "titleEn": "Range slider accepts a non-numeric end value",
    "type": "같은 식 두 번 비교 (valueFormatIsCorrect 가 typeof value[0] 를 두 번 검사 — [30, undefined] 가 currentValue 로 들어간다)",
    "repo": "DouyinFE/semi-design",
-   "repoLabel": "semi-design · 11k★",
+   "repoLabel": "semi-design · 11.1k★",
    "pr": 3428,
    "createdAt": "2026-10-19T15:13:01Z",
    "status": "merged",
@@ -1591,7 +1591,7 @@
    "titleEn": "A failed generation on a remote Petals server surfaced as an unrelated NoneType error",
    "type": "만들고 던지지 않은 예외 (PetalsError(...) 를 raise 없이 만들어 서버 오류를 삼킨다)",
    "repo": "BerriAI/litellm",
-   "repoLabel": "litellm · 66.4k★",
+   "repoLabel": "litellm · 66.5k★",
    "pr": 58110,
    "createdAt": "2026-12-11T17:13:30Z",
    "status": "waiting"
@@ -1677,7 +1677,11 @@
    "repoLabel": "go-micro · 23.1k★",
    "pr": 5168,
    "createdAt": "2026-12-31T00:44:23Z",
-   "status": "waiting"
+   "status": "merged",
+   "mergedAt": "2026-12-31T07:42:55Z",
+   "release": {
+    "channel": "pending"
+   }
   },
   {
    "title": "GitLab 템플릿 하나를 못 받으면 나머지도 받지 않음",
@@ -1687,14 +1691,17 @@
    "repoLabel": "nuclei · 34.2k★",
    "pr": 9403,
    "createdAt": "2026-12-31T00:50:12Z",
-   "status": "waiting"
+   "status": "approved",
+   "approvedBy": [
+    "dwisiswant0"
+   ]
   },
   {
    "title": "유저스크립트에서 끈 설정이 저장되지 않음",
    "titleEn": "Settings turned off or cleared are not saved in the userscript",
    "type": "forEach 안 await (저장이 끝나기 전에 set 이 끝나고, value && 조건이 false·빈 값 저장을 건너뛴다)",
    "repo": "nextai-translator/nextai-translator",
-   "repoLabel": "nextai-translator · 25.1k★",
+   "repoLabel": "nextai-translator · 25.2k★",
    "pr": 2046,
    "createdAt": "2026-12-31T00:50:15Z",
    "status": "waiting"
@@ -1707,7 +1714,10 @@
    "repoLabel": "LiveTalking · 12.3k★",
    "pr": 632,
    "createdAt": "2026-12-31T00:50:17Z",
-   "status": "waiting"
+   "status": "closed",
+   "closedAt": "2026-12-31T02:06:03Z",
+   "closedReason": "메인테이너가 말없이 닫고, 약 6시간 뒤 자기 커밋 20af040f 에서 같은 `import cv2` 를 직접 넣었다. 머지로 세지 않는다",
+   "closedReasonEn": "closed by the maintainer without comment; about six hours later their own commit 20af040f added the same `import cv2`. Not counted as merged"
   },
   {
    "title": "텀블러 글 하나가 실패하면 뒤 이벤트가 사라짐",
@@ -1720,5 +1730,5 @@
    "status": "waiting"
   }
  ],
- "generatedAt": "2026-12-31T00:54:52.551Z"
+ "generatedAt": "2026-12-31T13:17:55.255Z"
 }
