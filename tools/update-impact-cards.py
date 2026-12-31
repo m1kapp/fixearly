@@ -342,6 +342,11 @@ BLURB = {
     "aureuserp/aureuserp": ("오픈소스 ERP", "open-source ERP"),
     "APIJSON/APIJSON": ("JSON 요청으로 쓰는 ORM", "JSON-driven ORM"),
     "keon/algorithms": ("파이썬 알고리즘 모음", "Python algorithm collection"),
+    "micro/go-micro": ("Go 서비스·에이전트 프레임워크", "Go service and agent framework"),
+    "projectdiscovery/nuclei": ("취약점 스캐너", "Vulnerability scanner"),
+    "huginn/huginn": ("자동화 에이전트 서버", "Self-hosted automation agents"),
+    "nextai-translator/nextai-translator": ("AI 번역 확장·데스크톱 앱", "AI translator extension and desktop app"),
+    "lipku/LiveTalking": ("실시간 디지털 휴먼", "Real-time digital human"),
     "binarywang/WxJava": ("위챗 개발용 자바 SDK", "WeChat Java SDK"),
     "outline/outline": ("팀 위키·문서", "team knowledge base"),
     "nocodb/nocodb": ("노코드 DB · Airtable 대안", "no-code database"),
@@ -631,9 +636,9 @@ if _merged:
 # type 접두어로 규칙을 가른다. 새 축이 머지됐는데 여기 없으면 조용히 빠지는 쪽이라, 모르는 접두어는 누락으로 센다.
 # (types, 이름 ko, en, 태그 ko, en, 설명 ko, en, 채점 메모 ko, en)
 RULES = [
-    (("정규식 문자 집합 누락", "변경 후 참조 무효화", "문맥 타입 소실", "선택 범위 구두점 제거", "비동기 결과의 대상 검증 누락", "편집 중 단축키 충돌"), "직접 재현한 버그", "Manually reproduced bugs", "수동 검증", "manual verification",
-     "이슈에서 직접 재현한 파서·선택 범위·생성 타입 결함. 자동 진단이 아닌 개별 수정이다.",
-     "Parser, selection, and generated-type defects reproduced from reported issues. Individual fixes, not automated diagnostics.", "", ""),
+    (("정규식 문자 집합 누락", "변경 후 참조 무효화", "문맥 타입 소실", "선택 범위 구두점 제거", "비동기 결과의 대상 검증 누락", "편집 중 단축키 충돌", "빠진 import"), "직접 재현한 버그", "Manually reproduced bugs", "수동 검증", "manual verification",
+     "직접 재현한 파서·선택 범위·생성 타입·import 결함. 자동 진단이 아닌 개별 수정이다.",
+     "Parser, selection, generated-type, and import defects reproduced by hand. Individual fixes, not automated diagnostics.", "", ""),
     (("O(n²)", "O(n²) 배열 조회", "O(n²) 그룹핑/조회"), "O(n²) 조회", "O(n²) lookup", "진단", "diagnostic",
      "행마다 다른 배열을 <code>.find</code>·<code>.some</code>·<code>.includes</code> 로 처음부터 훑는 자리. "
      "한 번 Map·Set 으로 색인해두면 조회가 O(1)이 된다 — 데이터가 커질수록 차이가 제곱으로 벌어진다.",
@@ -686,7 +691,7 @@ RULES = [
      "\"들어 있나\"를 물었는데 거꾸로 답한다. <code>includes</code> 나 <code>!== -1</code> 로.",
      "An <code>indexOf</code> result used directly as a condition. Missing is <code>-1</code> (truthy), first is <code>0</code> "
      "(falsy) — it answers \"is it there?\" backwards. Use <code>includes</code> or <code>!== -1</code>.", "", ""),
-    (("finally 가 삼킨 throw",), "finally 가 삼킨 throw", "Throw swallowed by finally", "진단", "diagnostic",
+    (("finally 가 삼킨 throw", "defer 가 덮어쓴 오류"), "finally 가 삼킨 throw", "Throw swallowed by finally", "진단", "diagnostic",
      "<code>catch</code> 가 다시 던지는데 <code>finally</code> 가 <code>return</code> 한다. finally 의 return 이 진행 중인 예외를 "
      "덮어써, 알아채려고 던진 에러가 밖에서 안 보인다.",
      "<code>catch</code> rethrows but <code>finally</code> returns. The return overwrites the in-flight exception, so the error "
@@ -709,6 +714,13 @@ RULES = [
      "With a value the second half never runs; with null, the second half is what throws.",
      "Java·Python 저장소를 정규식 원형으로 훑어 찾았다. CLI 에는 아직 없다.",
      "Found by a regex prototype swept over Java and Python repos — not in the CLI yet."),
+    (("묶음 중간에 나간 return",), "묶음 중간에 나간 return", "Return inside a batch loop", "원형", "prototype",
+     "여러 건을 차례로 처리하는 반복문에서 하나가 실패하면 로그만 남기고 <code>return</code> 한다. 뒤에 남은 건은 시도조차 "
+     "되지 않는다. 건너뛰려던 것이면 <code>continue</code> 가 맞다.",
+     "A loop that handles several items logs one failure and calls <code>return</code>, so the remaining items are never tried. "
+     "If the intent was to skip the bad one, it should be <code>continue</code>.",
+     "Go·Ruby 저장소를 원형 스크립트로 훑어 찾았다. CLI 에는 아직 없다.",
+     "Found by a prototype script swept over Go and Ruby repos — not in the CLI yet."),
 ]
 
 
@@ -753,6 +765,9 @@ EXAMPLES = {
     "Stateful /g regex": (
         "const TAG = /^v\\d+/g;\ntags.filter((t) => TAG.test(t));",
         "const TAG = /^v\\d+/;\ntags.filter((t) => TAG.test(t));"),
+    "Return inside a batch loop": (
+        "for (const item of items) {\n  const res = await send(item);\n  if (!res.ok) {\n    log(res);\n    return;\n  }\n}",
+        "for (const item of items) {\n  const res = await send(item);\n  if (!res.ok) {\n    log(res);\n    continue;\n  }\n}"),
     "Inverted null check": (
         "if (items != null || items.isEmpty()) {\n  return;\n}\nstore.putAll(items);",
         "if (items == null || items.isEmpty()) {\n  return;\n}\nstore.putAll(items);"),
