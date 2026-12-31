@@ -424,10 +424,11 @@ CLA 는 봇 댓글(`@microsoft-github-policy-service agree`)뿐 · 이슈 없는
 | [algorithms#2800](https://github.com/keon/algorithms/pull/2800) | 뒤집힌 null 검사 | ⚪ 대기 | 13일째 / 보통 4일 · 보류 |
 | [nextai-translator#2046](https://github.com/nextai-translator/nextai-translator/pull/2046) | forEach 안 await | ⚪ 대기 | 오늘 / 보통 1일 |
 | [opensumi#4776](https://github.com/opensumi/core/pull/4776) | 버린 반환값 | ⚪ 대기 | 82일째 / 보통 4일 · 보류 |
+| [nuclei#9409](https://github.com/projectdiscovery/nuclei/pull/9409) | 묶음 중간에 나간 return | ⚪ 대기 | 오늘 / 보통 2일 |
 | [rgthree-comfy#790](https://github.com/rgthree/rgthree-comfy/pull/790) | 같은 식 두 번 비교 | ⚪ 대기 | 82일째 / 보통 4일 · 보류 |
 | [serverless#13947](https://github.com/serverless/serverless/pull/13947) | return 없는 콜백 | ⚪ 대기 | 82일째 / 보통 1일 · 보류 |
 
-**열린 것 17건(보류 11건 빼면 6건).** 판정 난 106건 중 머지 70 · 승인 1 · 닫힘 35.
+**열린 것 18건(보류 11건 빼면 7건).** 판정 난 106건 중 머지 70 · 승인 1 · 닫힘 35.
 <!-- /auto:open -->
 
 **2026-08-10 준비** — astro 후보를 손검증까지 끝내고 브랜치만 만들어 뒀다(하루 1건이라
