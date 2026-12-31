@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:17:42Z",
+  "generatedAt": "2026-12-31T14:27:35Z",
   "method": "latest 60 closed PRs; merged non-bot external contributors; medianDays is the one we judge by",
   "repos": {
     "APIJSON/APIJSON": {
@@ -48,9 +48,9 @@
     },
     "BerriAI/litellm": {
       "medianDays": 0.8,
-      "averageDays": 4.8,
-      "mergedExternal": 23,
-      "acceptancePct": 50,
+      "averageDays": 4.9,
+      "mergedExternal": 24,
+      "acceptancePct": 52,
       "closedExternal": 46,
       "driveByAcceptancePct": 41,
       "driveByMerged": 7,
@@ -82,12 +82,12 @@
     "CherryHQ/cherry-studio": {
       "medianDays": 0.1,
       "averageDays": 0.1,
-      "mergedExternal": 8,
-      "acceptancePct": 100,
+      "mergedExternal": 7,
+      "acceptancePct": 88,
       "closedExternal": 8,
-      "driveByAcceptancePct": 100,
-      "driveByMerged": 2,
-      "driveByClosed": 2,
+      "driveByAcceptancePct": 75,
+      "driveByMerged": 3,
+      "driveByClosed": 4,
       "sampledClosed": 60
     },
     "DIYgod/RSSHub": {
@@ -121,6 +121,17 @@
       "driveByAcceptancePct": 59,
       "driveByMerged": 10,
       "driveByClosed": 17,
+      "sampledClosed": 60
+    },
+    "GoogleContainerTools/skaffold": {
+      "medianDays": 0.0,
+      "averageDays": 0.2,
+      "mergedExternal": 15,
+      "acceptancePct": 75,
+      "closedExternal": 20,
+      "driveByAcceptancePct": 75,
+      "driveByMerged": 6,
+      "driveByClosed": 8,
       "sampledClosed": 60
     },
     "HumanSignal/label-studio": {
@@ -323,13 +334,13 @@
     },
     "compiler-explorer/compiler-explorer": {
       "medianDays": 2.7,
-      "averageDays": 5.9,
-      "mergedExternal": 22,
-      "acceptancePct": 92,
-      "closedExternal": 24,
-      "driveByAcceptancePct": 88,
-      "driveByMerged": 14,
-      "driveByClosed": 16,
+      "averageDays": 6.2,
+      "mergedExternal": 21,
+      "acceptancePct": 91,
+      "closedExternal": 23,
+      "driveByAcceptancePct": 87,
+      "driveByMerged": 13,
+      "driveByClosed": 15,
       "sampledClosed": 60
     },
     "copy/v86": {
@@ -455,7 +466,7 @@
     },
     "grafana/grafana": {
       "medianDays": 0.2,
-      "averageDays": 3.1,
+      "averageDays": 3.7,
       "mergedExternal": 37,
       "acceptancePct": 80,
       "closedExternal": 46,
@@ -480,10 +491,10 @@
       "averageDays": 16.3,
       "mergedExternal": 5,
       "acceptancePct": 17,
-      "closedExternal": 29,
+      "closedExternal": 30,
       "driveByAcceptancePct": 17,
       "driveByMerged": 5,
-      "driveByClosed": 29,
+      "driveByClosed": 30,
       "sampledClosed": 60
     },
     "ionic-team/ionic-framework": {
@@ -498,14 +509,14 @@
       "sampledClosed": 60
     },
     "jestjs/jest": {
-      "medianDays": 2.6,
-      "averageDays": 4.3,
-      "mergedExternal": 15,
-      "acceptancePct": 65,
+      "medianDays": 2.9,
+      "averageDays": 2.8,
+      "mergedExternal": 16,
+      "acceptancePct": 70,
       "closedExternal": 23,
       "driveByAcceptancePct": 50,
-      "driveByMerged": 8,
-      "driveByClosed": 16,
+      "driveByMerged": 7,
+      "driveByClosed": 14,
       "sampledClosed": 60
     },
     "jupyterlab/jupyterlab": {
@@ -554,13 +565,13 @@
     },
     "langfuse/langfuse": {
       "medianDays": 0.8,
-      "averageDays": 3.6,
-      "mergedExternal": 39,
-      "acceptancePct": 81,
-      "closedExternal": 48,
-      "driveByAcceptancePct": 64,
-      "driveByMerged": 9,
-      "driveByClosed": 14,
+      "averageDays": 3.5,
+      "mergedExternal": 40,
+      "acceptancePct": 82,
+      "closedExternal": 49,
+      "driveByAcceptancePct": 62,
+      "driveByMerged": 8,
+      "driveByClosed": 13,
       "sampledClosed": 60
     },
     "lipku/LiveTalking": {
@@ -597,14 +608,14 @@
       "sampledClosed": 60
     },
     "medusajs/medusa": {
-      "medianDays": 0.6,
-      "averageDays": 3.0,
-      "mergedExternal": 9,
-      "acceptancePct": 64,
-      "closedExternal": 14,
-      "driveByAcceptancePct": 29,
-      "driveByMerged": 2,
-      "driveByClosed": 7,
+      "medianDays": 0.8,
+      "averageDays": 2.1,
+      "mergedExternal": 8,
+      "acceptancePct": 62,
+      "closedExternal": 13,
+      "driveByAcceptancePct": 17,
+      "driveByMerged": 1,
+      "driveByClosed": 6,
       "sampledClosed": 60
     },
     "mermaid-js/mermaid": {
@@ -653,13 +664,13 @@
     },
     "mikro-orm/mikro-orm": {
       "medianDays": 0.7,
-      "averageDays": 2.0,
-      "mergedExternal": 8,
-      "acceptancePct": 31,
-      "closedExternal": 26,
-      "driveByAcceptancePct": 25,
-      "driveByMerged": 5,
-      "driveByClosed": 20,
+      "averageDays": 1.6,
+      "mergedExternal": 7,
+      "acceptancePct": 28,
+      "closedExternal": 25,
+      "driveByAcceptancePct": 21,
+      "driveByMerged": 4,
+      "driveByClosed": 19,
       "sampledClosed": 60
     },
     "mozilla/pdf.js": {
@@ -675,13 +686,13 @@
     },
     "n8n-io/n8n": {
       "medianDays": 1.8,
-      "averageDays": 11.7,
-      "mergedExternal": 14,
-      "acceptancePct": 82,
-      "closedExternal": 17,
-      "driveByAcceptancePct": 80,
-      "driveByMerged": 8,
-      "driveByClosed": 10,
+      "averageDays": 12.6,
+      "mergedExternal": 13,
+      "acceptancePct": 81,
+      "closedExternal": 16,
+      "driveByAcceptancePct": 78,
+      "driveByMerged": 7,
+      "driveByClosed": 9,
       "sampledClosed": 60
     },
     "nestjs/nest": {
@@ -719,10 +730,10 @@
     },
     "nodejs/node": {
       "medianDays": 10.0,
-      "averageDays": 28.0,
-      "mergedExternal": 23,
-      "acceptancePct": 85,
-      "closedExternal": 27,
+      "averageDays": 27.5,
+      "mergedExternal": 24,
+      "acceptancePct": 86,
+      "closedExternal": 28,
       "driveByAcceptancePct": 79,
       "driveByMerged": 11,
       "driveByClosed": 14,
@@ -786,11 +797,11 @@
     "orval-labs/orval": {
       "medianDays": 0.2,
       "averageDays": 0.4,
-      "mergedExternal": 54,
-      "acceptancePct": 95,
+      "mergedExternal": 53,
+      "acceptancePct": 93,
       "closedExternal": 57,
-      "driveByAcceptancePct": 96,
-      "driveByMerged": 26,
+      "driveByAcceptancePct": 93,
+      "driveByMerged": 25,
       "driveByClosed": 27,
       "sampledClosed": 60
     },
@@ -829,13 +840,13 @@
     },
     "pnpm/pnpm": {
       "medianDays": 1.0,
-      "averageDays": 30.4,
-      "mergedExternal": 11,
-      "acceptancePct": 85,
-      "closedExternal": 13,
-      "driveByAcceptancePct": 89,
-      "driveByMerged": 8,
-      "driveByClosed": 9,
+      "averageDays": 33.4,
+      "mergedExternal": 10,
+      "acceptancePct": 83,
+      "closedExternal": 12,
+      "driveByAcceptancePct": 88,
+      "driveByMerged": 7,
+      "driveByClosed": 8,
       "sampledClosed": 60
     },
     "postcss/postcss": {
@@ -982,36 +993,36 @@
       "sampledClosed": 60
     },
     "storybookjs/storybook": {
-      "medianDays": 2.9,
-      "averageDays": 25.1,
-      "mergedExternal": 45,
-      "acceptancePct": 88,
-      "closedExternal": 51,
-      "driveByAcceptancePct": 93,
-      "driveByMerged": 40,
-      "driveByClosed": 43,
+      "medianDays": 2.6,
+      "averageDays": 26.9,
+      "mergedExternal": 41,
+      "acceptancePct": 87,
+      "closedExternal": 47,
+      "driveByAcceptancePct": 92,
+      "driveByMerged": 36,
+      "driveByClosed": 39,
       "sampledClosed": 60
     },
     "strapi/strapi": {
       "medianDays": 1.6,
       "averageDays": 22.0,
       "mergedExternal": 10,
-      "acceptancePct": 22,
-      "closedExternal": 46,
-      "driveByAcceptancePct": 31,
+      "acceptancePct": 21,
+      "closedExternal": 47,
+      "driveByAcceptancePct": 30,
       "driveByMerged": 8,
-      "driveByClosed": 26,
+      "driveByClosed": 27,
       "sampledClosed": 60
     },
     "supabase/supabase": {
       "medianDays": 0.9,
       "averageDays": 8.1,
       "mergedExternal": 13,
-      "acceptancePct": 43,
-      "closedExternal": 30,
-      "driveByAcceptancePct": 37,
+      "acceptancePct": 46,
+      "closedExternal": 28,
+      "driveByAcceptancePct": 41,
       "driveByMerged": 7,
-      "driveByClosed": 19,
+      "driveByClosed": 17,
       "sampledClosed": 60
     },
     "super-productivity/super-productivity": {
@@ -1071,13 +1082,13 @@
     },
     "twentyhq/twenty": {
       "medianDays": 0.1,
-      "averageDays": 1.9,
-      "mergedExternal": 12,
-      "acceptancePct": 92,
-      "closedExternal": 13,
-      "driveByAcceptancePct": 50,
-      "driveByMerged": 1,
-      "driveByClosed": 2,
+      "averageDays": 1.7,
+      "mergedExternal": 14,
+      "acceptancePct": 93,
+      "closedExternal": 15,
+      "driveByAcceptancePct": 67,
+      "driveByMerged": 2,
+      "driveByClosed": 3,
       "sampledClosed": 60
     },
     "typeorm/typeorm": {
@@ -1172,11 +1183,11 @@
       "medianDays": 0.6,
       "averageDays": 1.7,
       "mergedExternal": 5,
-      "acceptancePct": 36,
-      "closedExternal": 14,
-      "driveByAcceptancePct": 50,
+      "acceptancePct": 33,
+      "closedExternal": 15,
+      "driveByAcceptancePct": 62,
       "driveByMerged": 5,
-      "driveByClosed": 10,
+      "driveByClosed": 8,
       "sampledClosed": 60
     },
     "whyour/qinglong": {

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:33:13+00:00",
+  "generatedAt": "2026-12-31T14:26:23+00:00",
   "method": "GitHub REST contributors?per_page=1&anon=true; last-page count; commit authors, not unique humans",
   "repos": {
     "APIJSON/APIJSON": 108,
@@ -10,6 +10,7 @@
     "Budibase/budibase": 158,
     "CherryHQ/cherry-studio": 621,
     "DouyinFE/semi-design": 183,
+    "GoogleContainerTools/skaffold": 468,
     "HumanSignal/label-studio": 168,
     "Infisical/infisical": 305,
     "James-Yu/LaTeX-Workshop": 172,
@@ -49,7 +50,7 @@
     "mermaid-js/mermaid": 895,
     "micro/go-micro": 233,
     "microsoft/vscode": 3366,
-    "mikro-orm/mikro-orm": 399,
+    "mikro-orm/mikro-orm": 400,
     "mozilla/pdf.js": 546,
     "n8n-io/n8n": 933,
     "nextai-translator/nextai-translator": 121,

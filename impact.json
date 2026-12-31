@@ -1707,6 +1707,16 @@
    "status": "waiting"
   },
   {
+   "title": "기록 파일을 못 쓰면 프로그램이 끝나지 않고 멈춤",
+   "titleEn": "skaffold hangs at exit when the event log file cannot be written",
+   "type": "풀지 않은 잠금 (SaveEventsToFile 이 실패 경로에서 logLock 을 쥔 채 return 해, 종료할 때 SaveLastLog 가 같은 잠금을 영원히 기다린다 — v1·v2 두 곳)",
+   "repo": "GoogleContainerTools/skaffold",
+   "repoLabel": "skaffold · 15.9k★",
+   "pr": 10261,
+   "createdAt": "2026-12-31T14:25:25Z",
+   "status": "waiting"
+  },
+  {
    "title": "유저스크립트에서 끈 설정이 저장되지 않음",
    "titleEn": "Settings turned off or cleared are not saved in the userscript",
    "type": "forEach 안 await (저장이 끝나기 전에 set 이 끝나고, value && 조건이 false·빈 값 저장을 건너뛴다)",
@@ -1740,5 +1750,5 @@
    "status": "waiting"
   }
  ],
- "generatedAt": "2026-12-31T13:34:24.417Z"
+ "generatedAt": "2026-12-31T14:27:37.774Z"
 }

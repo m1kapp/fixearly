@@ -347,6 +347,7 @@ BLURB = {
     "huginn/huginn": ("자동화 에이전트 서버", "Self-hosted automation agents"),
     "nextai-translator/nextai-translator": ("AI 번역 확장·데스크톱 앱", "AI translator extension and desktop app"),
     "lipku/LiveTalking": ("실시간 디지털 휴먼", "Real-time digital human"),
+    "GoogleContainerTools/skaffold": ("쿠버네티스 개발 도구", "Kubernetes development tool"),
     "binarywang/WxJava": ("위챗 개발용 자바 SDK", "WeChat Java SDK"),
     "outline/outline": ("팀 위키·문서", "team knowledge base"),
     "nocodb/nocodb": ("노코드 DB · Airtable 대안", "no-code database"),
