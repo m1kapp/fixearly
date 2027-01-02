@@ -32,6 +32,7 @@
 | [ag-ui#3118](https://github.com/ag-ui-protocol/ag-ui/pull/3118) | 머지 | — |
 | [semi-design#3428](https://github.com/DouyinFE/semi-design/pull/3428) | 머지 | — |
 | [cytoscape.js#3527](https://github.com/cytoscape/cytoscape.js/pull/3527) | 머지 | — |
+| [huginn#3906](https://github.com/huginn/huginn/pull/3906) | 머지 | — |
 | [WxJava#4162](https://github.com/binarywang/WxJava/pull/4162) | 머지 | — |
 | [orval#4254](https://github.com/orval-labs/orval/pull/4254) | 머지 | — |
 | [framework7#4405](https://github.com/framework7io/framework7/pull/4405) | 머지 | — |
@@ -409,27 +410,26 @@ CLA 는 봇 댓글(`@microsoft-github-policy-service agree`)뿐 · 이슈 없는
 <!-- auto:open — tools/update-pr-queue.py 가 생성한다. 손으로 고치지 마라. -->
 | PR | 축 | 상태 | 경과 / 외부 머지 중앙값 |
 |---|---|---|---|
-| [nuclei#9403](https://github.com/projectdiscovery/nuclei/pull/9403) | 묶음 중간에 나간 return | 🔵 승인 · 머지 대기 | 오늘 / 보통 2일 |
-| [impacket#2417](https://github.com/fortra/impacket/pull/2417) | 버린 반환값 | 🟢 리뷰 진행 | 19일째 / 보통 29일 |
-| [vscode#340771](https://github.com/microsoft/vscode/pull/340771) | return 없는 콜백 | 🟢 리뷰 진행 | 82일째 |
-| [wp-calypso#115386](https://github.com/Automattic/wp-calypso/pull/115386) | return 없는 콜백 | ⚪ 대기 | 72일째 / 보통 1일 · 보류 |
-| [litellm#58110](https://github.com/BerriAI/litellm/pull/58110) | 만들고 던지지 않은 예외 | ⚪ 대기 | 19일째 / 보통 1일 · 보류 |
-| [skaffold#10261](https://github.com/GoogleContainerTools/skaffold/pull/10261) | 풀지 않은 잠금 | ⚪ 대기 | 오늘 / 보통 1일 |
-| [label-studio#10098](https://github.com/HumanSignal/label-studio/pull/10098) | try 안 await 없는 return | ⚪ 대기 | 23일째 / 보통 1일 · 보류 |
-| [infisical#8536](https://github.com/Infisical/infisical/pull/8536) | 쓰기만 하는 컬렉션 | ⚪ 대기 | 83일째 / 보통 1일 · 보류 |
-| [insomnia#10575](https://github.com/Kong/insomnia/pull/10575) | forEach 안 await | ⚪ 대기 | 85일째 / 보통 3일 · 보류 |
-| [ghost#33132](https://github.com/TryGhost/Ghost/pull/33132) | 위치를 진리값으로 | ⚪ 대기 | 42일째 |
-| [excalidraw#12359](https://github.com/excalidraw/excalidraw/pull/12359) | finally 가 삼킨 throw | ⚪ 대기 | 72일째 / 보통 3일 · 보류 |
-| [huginn#3906](https://github.com/huginn/huginn/pull/3906) | 묶음 중간에 나간 return | ⚪ 대기 | 오늘 / 보통 6일 |
-| [keep#7006](https://github.com/keephq/keep/pull/7006) | 버린 반환값 | ⚪ 대기 | 19일째 / 보통 1일 · 보류 |
-| [algorithms#2800](https://github.com/keon/algorithms/pull/2800) | 뒤집힌 null 검사 | ⚪ 대기 | 13일째 / 보통 4일 · 보류 |
-| [nextai-translator#2046](https://github.com/nextai-translator/nextai-translator/pull/2046) | forEach 안 await | ⚪ 대기 | 오늘 / 보통 1일 |
-| [opensumi#4776](https://github.com/opensumi/core/pull/4776) | 버린 반환값 | ⚪ 대기 | 82일째 / 보통 4일 · 보류 |
-| [nuclei#9409](https://github.com/projectdiscovery/nuclei/pull/9409) | 묶음 중간에 나간 return | ⚪ 대기 | 오늘 / 보통 2일 |
-| [rgthree-comfy#790](https://github.com/rgthree/rgthree-comfy/pull/790) | 같은 식 두 번 비교 | ⚪ 대기 | 82일째 / 보통 4일 · 보류 |
-| [serverless#13947](https://github.com/serverless/serverless/pull/13947) | return 없는 콜백 | ⚪ 대기 | 82일째 / 보통 1일 · 보류 |
+| [nuclei#9403](https://github.com/projectdiscovery/nuclei/pull/9403) | 묶음 중간에 나간 return | 🔵 승인 · 머지 대기 | 2일째 / 보통 1일 |
+| [impacket#2417](https://github.com/fortra/impacket/pull/2417) | 버린 반환값 | 🟢 리뷰 진행 | 21일째 / 보통 29일 |
+| [vscode#340771](https://github.com/microsoft/vscode/pull/340771) | return 없는 콜백 | 🟢 리뷰 진행 | 84일째 / 보통 16일 · 보류 |
+| [nuclei#9409](https://github.com/projectdiscovery/nuclei/pull/9409) | 묶음 중간에 나간 return | 🟢 리뷰 진행 | 2일째 / 보통 1일 |
+| [wp-calypso#115386](https://github.com/Automattic/wp-calypso/pull/115386) | return 없는 콜백 | ⚪ 대기 | 75일째 / 보통 1일 · 보류 |
+| [litellm#58110](https://github.com/BerriAI/litellm/pull/58110) | 만들고 던지지 않은 예외 | ⚪ 대기 | 21일째 / 보통 1일 · 보류 |
+| [skaffold#10261](https://github.com/GoogleContainerTools/skaffold/pull/10261) | 풀지 않은 잠금 | ⚪ 대기 | 2일째 / 보통 1일 |
+| [label-studio#10098](https://github.com/HumanSignal/label-studio/pull/10098) | try 안 await 없는 return | ⚪ 대기 | 26일째 / 보통 1일 · 보류 |
+| [infisical#8536](https://github.com/Infisical/infisical/pull/8536) | 쓰기만 하는 컬렉션 | ⚪ 대기 | 85일째 / 보통 1일 · 보류 |
+| [insomnia#10575](https://github.com/Kong/insomnia/pull/10575) | forEach 안 await | ⚪ 대기 | 87일째 / 보통 2일 · 보류 |
+| [ghost#33132](https://github.com/TryGhost/Ghost/pull/33132) | 위치를 진리값으로 | ⚪ 대기 | 44일째 |
+| [excalidraw#12359](https://github.com/excalidraw/excalidraw/pull/12359) | finally 가 삼킨 throw | ⚪ 대기 | 75일째 / 보통 3일 · 보류 |
+| [keep#7006](https://github.com/keephq/keep/pull/7006) | 버린 반환값 | ⚪ 대기 | 21일째 / 보통 1일 · 보류 |
+| [algorithms#2800](https://github.com/keon/algorithms/pull/2800) | 뒤집힌 null 검사 | ⚪ 대기 | 15일째 / 보통 4일 · 보류 |
+| [nextai-translator#2046](https://github.com/nextai-translator/nextai-translator/pull/2046) | forEach 안 await | ⚪ 대기 | 2일째 / 보통 1일 |
+| [opensumi#4776](https://github.com/opensumi/core/pull/4776) | 버린 반환값 | ⚪ 대기 | 85일째 / 보통 4일 · 보류 |
+| [rgthree-comfy#790](https://github.com/rgthree/rgthree-comfy/pull/790) | 같은 식 두 번 비교 | ⚪ 대기 | 84일째 / 보통 4일 · 보류 |
+| [serverless#13947](https://github.com/serverless/serverless/pull/13947) | return 없는 콜백 | ⚪ 대기 | 84일째 / 보통 1일 · 보류 |
 
-**열린 것 19건(보류 11건 빼면 8건).** 판정 난 106건 중 머지 70 · 승인 1 · 닫힘 35.
+**열린 것 18건(보류 12건 빼면 6건).** 판정 난 107건 중 머지 71 · 승인 1 · 닫힘 35.
 <!-- /auto:open -->
 
 **2026-08-10 준비** — astro 후보를 손검증까지 끝내고 브랜치만 만들어 뒀다(하루 1건이라
@@ -856,115 +856,115 @@ changeset(`astro: patch`)을 같이 넣는다. 브랜치는 `fix/stack-trace-reg
 <!-- auto:rotation — tools/update-pr-queue.py 가 생성한다. 손으로 고치지 마라. -->
 | 저장소 | 지나가는 기여자 수락률 | 전체 외부 | 중앙 | 지나가는 머지 | 판정 | 메모 |
 |---|---|---|---|---|---|---|
-| go-micro | 100% | 94% | 0.1일 | 14/14 | **1차 통과** | 판정 경험 있음 |
+| cherry-studio | 100% | 100% | 0.0일 | 8/8 | 표본 부족 | 판정 경험 있음 |
+| twenty | 100% | 64% | 0.0일 | 2/2 | 표본 부족 | 판정 경험 있음 |
 | nx | 100% | 97% | 0.1일 | 11/11 | **1차 통과** | 판정 경험 있음 · 열린 PR 있음 — 저장소당 1건 · PR 제목을 `scripts/validate-pr-title.js` 가 검증한다 · **포크 PR 의 워크플로는 메인테이너 승인이 있어야 돈다**(2026-09-12 확인: 네 워크플로 전부 `action_required`). 빨간불처럼 보여도 우리 코드가 깬 게 아니다 — 재푸시하면 승인만 다시 걸린다 |
-| readest | 100% | 100% | 0.1일 | 2/2 | 표본 부족 | 판정 경험 있음 |
+| go-micro | 100% | 100% | 0.2일 | 19/19 | **1차 통과** | 판정 경험 있음 |
 | Babylon.js | 100% | 98% | 0.4일 | 7/7 | 표본 부족 | 판정 경험 있음 |
-| openstatus | 100% | 96% | 0.6일 | 12/12 | **1차 통과** | 판정 경험 있음 |
+| openstatus | 100% | 83% | 0.6일 | 11/11 | **1차 통과** | 판정 경험 있음 |
 | compromise | 100% | 97% | 0.6일 | 25/25 | **1차 통과** | 판정 경험 있음 |
-| qinglong | 100% | 100% | 0.8일 | 7/7 | 표본 부족 | — |
+| qinglong | 100% | 100% | 0.6일 | 8/8 | 표본 부족 | — |
+| pnpm | 100% | 96% | 1.4일 | 10/10 | **1차 통과** | 판정 경험 있음 · AI 작성 PR 본문에 agent disclosure 필수 · 전체 저장소 대신 영향 패키지 테스트 실행 |
 | aureuserp | 100% | 100% | 2.3일 | 8/8 | 표본 부족 | 판정 경험 있음 |
-| kiss-translator | 96% | 96% | 0.9일 | 27/28 | **1차 통과** | 판정 경험 있음 |
-| huginn | 95% | 95% | 6.1일 | 21/22 | 1차 통과 · 후순위(느림) | 열린 PR 있음 — 저장소당 1건 |
-| orval | 93% | 93% | 0.2일 | 25/27 | **1차 통과** | 판정 경험 있음 |
-| infisical | 92% | 62% | 0.4일 | 11/12 | **1차 통과** | 열린 PR 있음 — 저장소당 1건 |
+| kiss-translator | 97% | 98% | 1.5일 | 28/29 | **1차 통과** | 판정 경험 있음 |
+| huginn | 93% | 93% | 3.1일 | 26/28 | 1차 통과 · 후순위(느림) | 판정 경험 있음 |
+| taro | 93% | 92% | 4.8일 | 26/28 | 1차 통과 · 후순위(느림) | 판정 경험 있음 |
 | tegaki | 92% | 92% | 0.4일 | 11/12 | **1차 통과** | 판정 경험 있음 |
-| mongoose | 92% | 88% | 0.5일 | 33/36 | **1차 통과** | 판정 경험 있음 |
-| WxJava | 92% | 92% | 0.8일 | 11/12 | **1차 통과** | 판정 경험 있음 |
-| storybook | 92% | 87% | 2.6일 | 36/39 | **1차 통과** | 판정 경험 있음 · 게이트 0 — danger 가 `ci:*`·`qa:*` 라벨을 요구하는데 메인테이너만 붙일 수 있다 (#35829 가 25일째 빨간불이라 접었다) · CONTRIBUTING 'Never let an LLM speak for you': 사람 개입 없는 PR 은 3일 뒤 자동 닫힘 |
+| WxJava | 91% | 91% | 0.8일 | 10/11 | **1차 통과** | 판정 경험 있음 |
 | core | 91% | 81% | 3.9일 | 10/11 | 1차 통과 · 후순위(느림) | 열린 PR 있음 — 저장소당 1건 |
-| APIJSON | 90% | 86% | 1.2일 | 35/39 | **1차 통과** | 판정 경험 있음 |
-| taro | 90% | 92% | 4.6일 | 27/30 | 1차 통과 · 후순위(느림) | 판정 경험 있음 |
-| promptfoo | 90% | 93% | 15.9일 | 19/21 | 1차 통과 · 후순위(느림) | 판정 경험 있음 |
+| jest | 90% | 88% | 1.2일 | 9/10 | **1차 통과** | — |
+| APIJSON | 90% | 86% | 1.5일 | 35/39 | **1차 통과** | 판정 경험 있음 |
+| super-productivity | 90% | 82% | 12.7일 | 18/20 | 1차 통과 · 후순위(느림) | 판정 경험 있음 |
+| mongoose | 89% | 86% | 0.5일 | 32/36 | **1차 통과** | 판정 경험 있음 |
+| ag-ui | 88% | 89% | 0.0일 | 7/8 | 표본 부족 | 판정 경험 있음 |
 | nextai-translator | 88% | 80% | 0.1일 | 14/16 | **1차 통과** | 열린 PR 있음 — 저장소당 1건 |
-| pnpm | 88% | 83% | 1.0일 | 7/8 | 표본 부족 | 판정 경험 있음 · AI 작성 PR 본문에 agent disclosure 필수 · 전체 저장소 대신 영향 패키지 테스트 실행 |
-| nuclei | 88% | 77% | 2.2일 | 22/25 | **1차 통과** | 열린 PR 있음 — 저장소당 1건 |
-| super-productivity | 88% | 79% | 12.7일 | 15/17 | 1차 통과 · 후순위(느림) | 판정 경험 있음 |
 | ionic-framework | 88% | 81% | 14.5일 | 14/16 | 1차 통과 · 후순위(느림) | — |
 | compiler-explorer | 87% | 91% | 2.7일 | 13/15 | **1차 통과** | 판정 경험 있음 |
-| tailwindcss | 85% | 77% | 2.8일 | 23/27 | **1차 통과** | 판정 경험 있음 |
+| storybook | 87% | 83% | 2.9일 | 33/38 | **1차 통과** | 판정 경험 있음 · 게이트 0 — danger 가 `ci:*`·`qa:*` 라벨을 요구하는데 메인테이너만 붙일 수 있다 (#35829 가 25일째 빨간불이라 접었다) · CONTRIBUTING 'Never let an LLM speak for you': 사람 개입 없는 PR 은 3일 뒤 자동 닫힘 |
+| orval | 86% | 92% | 0.1일 | 18/21 | **1차 통과** | 판정 경험 있음 |
+| tailwindcss | 86% | 78% | 3.2일 | 24/28 | 1차 통과 · 후순위(느림) | 판정 경험 있음 |
 | rollup | 84% | 86% | 0.8일 | 21/25 | **1차 통과** | 판정 경험 있음 · 코드 변경은 테스트 필수 · 내부 API 단위 테스트 대신 전체 산출물 테스트로 검증 · 첫 외부 기여자 CI 는 메인테이너 워크플로 승인 필요 · Vercel 배포도 Rollup 팀원 승인 필요 |
-| astro | 79% | 69% | 3.1일 | 15/19 | 컷 | 판정 경험 있음 · 사용자에게 보이는 변화면 changeset 필요 — 내부 전용 변경은 changeset 없이 머지된다(#17430 refactor·#16734 chore 가 changeset 0) · AI 정책 없음 · **포크 PR 워크플로가 승인 게이트가 아니다**(2026-09-13 #17987 제출 직후 CI 가 바로 돌았다 — angular·nx 와 다르다) · **`Test (Smoke)` 는 `smoke/docs` 의존성을 pkg.pr.new 커밋 핀에서 받는다** — 그 빌드가 만료되면 `ERR_PNPM_FETCH_404` 로 죽는다(2026-09-13 #17987 에서 밟음). PR 내용과 무관하다 |
-| node | 79% | 86% | 10.0일 | 11/14 | 컷 | 판정 경험 있음 |
-| ag-ui | 78% | 87% | 0.0일 | 7/9 | 표본 부족 | 판정 경험 있음 |
-| n8n | 78% | 81% | 1.8일 | 7/9 | 표본 부족 | 판정 경험 있음 |
-| LaTeX-Workshop | 77% | 77% | 0.8일 | 23/30 | 컷 | 판정 경험 있음 |
+| wp-calypso | 83% | 96% | 0.1일 | 10/12 | **1차 통과** | 열린 PR 있음 — 저장소당 1건 |
+| infisical | 80% | 70% | 0.5일 | 12/15 | **1차 통과** | 열린 PR 있음 — 저장소당 1건 |
+| astro | 80% | 74% | 2.9일 | 12/15 | **1차 통과** | 판정 경험 있음 · 사용자에게 보이는 변화면 changeset 필요 — 내부 전용 변경은 changeset 없이 머지된다(#17430 refactor·#16734 chore 가 changeset 0) · AI 정책 없음 · **포크 PR 워크플로가 승인 게이트가 아니다**(2026-09-13 #17987 제출 직후 CI 가 바로 돌았다 — angular·nx 와 다르다) · **`Test (Smoke)` 는 `smoke/docs` 의존성을 pkg.pr.new 커밋 핀에서 받는다** — 그 빌드가 만료되면 `ERR_PNPM_FETCH_404` 로 죽는다(2026-09-13 #17987 에서 밟음). PR 내용과 무관하다 |
+| LaTeX-Workshop | 78% | 76% | 0.8일 | 21/27 | 컷 | 판정 경험 있음 |
 | skaffold | 75% | 75% | 0.0일 | 6/8 | 표본 부족 | 열린 PR 있음 — 저장소당 1건 |
-| wp-calypso | 75% | 90% | 0.1일 | 12/16 | 컷 | 열린 PR 있음 — 저장소당 1건 |
-| cherry-studio | 75% | 88% | 0.1일 | 3/4 | 표본 부족 | 판정 경험 있음 |
-| mattermost | 75% | 85% | 2.5일 | 12/16 | 컷 | — |
-| RSSHub | 71% | 61% | 0.0일 | 10/14 | 컷 | — |
-| grafana | 71% | 80% | 0.2일 | 10/14 | 컷 | 판정 경험 있음 · 게이트 0 — 2026-06-22 부터 모든 커밋 서명 필수, 미서명 PR 은 닫는다(CONTRIBUTING, 에이전트 작성 PR 포함). CLA assistant 서명도 필요 |
-| Burn-My-Windows | 69% | 90% | 2.6일 | 11/16 | 컷 | 판정 경험 있음 |
+| readest | 75% | 75% | 0.3일 | 6/8 | 표본 부족 | 판정 경험 있음 |
+| react-hook-form | 74% | 78% | 0.1일 | 28/38 | 컷 | — |
+| mattermost | 73% | 78% | 2.9일 | 11/15 | 컷 | — |
+| Trilium | 73% | 78% | 5.4일 | 16/22 | 컷 | 판정 경험 있음 |
+| Burn-My-Windows | 69% | 90% | 1.8일 | 11/16 | 컷 | 판정 경험 있음 |
 | terser | 69% | 49% | 5.5일 | 18/26 | 컷 | — |
-| react-hook-form | 67% | 64% | 0.0일 | 24/36 | 컷 | — |
-| twenty | 67% | 93% | 0.1일 | 2/3 | 표본 부족 | 판정 경험 있음 |
-| insomnia | 67% | 65% | 3.0일 | 6/9 | 표본 부족 | 열린 PR 있음 — 저장소당 1건 |
-| svelte | 66% | 46% | 7.6일 | 21/32 | 컷 | — |
-| nest | 65% | 68% | 0.6일 | 13/20 | 컷 | — |
+| keep | 68% | 37% | 0.8일 | 15/22 | 컷 | 열린 PR 있음 — 저장소당 1건 |
+| bruno | 66% | 67% | 5.4일 | 21/32 | 컷 | 판정 경험 있음 |
 | framework7 | 65% | 65% | 6.7일 | 20/31 | 컷 | 판정 경험 있음 |
-| v86 | 65% | 70% | 12.5일 | 17/26 | 컷 | — |
-| keep | 64% | 41% | 0.8일 | 14/22 | 컷 | 열린 PR 있음 — 저장소당 1건 |
+| v86 | 65% | 70% | 9.2일 | 17/26 | 컷 | — |
+| cesium | 65% | 77% | 10.1일 | 11/17 | 컷 | — |
+| n8n | 64% | 54% | 1.0일 | 7/11 | 컷 | 판정 경험 있음 |
+| insomnia | 64% | 57% | 2.1일 | 7/11 | 컷 | 열린 PR 있음 — 저장소당 1건 |
 | cli | 63% | 64% | 4.4일 | 19/30 | 컷 | — |
-| bruno | 63% | 66% | 6.2일 | 19/30 | 컷 | 판정 경험 있음 |
-| webpack | 62% | 33% | 0.6일 | 5/8 | 표본 부족 | 게이트 0 — AGENTS.md 가 PR 본문 양식(Use of AI 섹션 필수, governance AI_POLICY: human-in-the-loop·질문에 답할 수 있어야 함)과 Co-authored-by 금지, 커밋 author 는 사람만을 REQUIRED 로 둔다 |
-| langfuse | 62% | 82% | 0.8일 | 8/13 | 컷 | 판정 경험 있음 |
-| postcss | 61% | 66% | 0.2일 | 30/49 | 컷 | — |
-| Trilium | 60% | 64% | 0.3일 | 6/10 | 컷 | 판정 경험 있음 |
+| eslint | 61% | 75% | 0.7일 | 20/33 | 컷 | 판정 경험 있음 · 게이트 0 — AI 보조 PR 은 **선행 이슈**가 있어야 받는다(eslint.org/docs/latest/contribute/ai-policy). PR 템플릿의 AI 체크박스를 정직하게 체크하면 이 정책이 적용된다 |
 | label-studio | 59% | 73% | 0.2일 | 10/17 | 컷 | 열린 PR 있음 — 저장소당 1건 |
 | marktext | 59% | 59% | 1.7일 | 13/22 | 컷 | — |
 | tabby | 59% | 64% | 23.1일 | 10/17 | 컷 | — |
+| postcss | 57% | 60% | 0.2일 | 31/54 | 컷 | — |
 | LiveTalking | 57% | 50% | 2.5일 | 21/37 | 컷 | 판정 경험 있음 |
-| angular | 57% | 65% | 2.8일 | 16/28 | 컷 | 판정 경험 있음 · CLA 서명 필요 — 2026-09-11 yoominho91 서명 완료(cla/google 통과) |
 | cytoscape.js | 57% | 50% | 9.1일 | 20/35 | 컷 | 판정 경험 있음 |
 | SponsorBlock | 56% | 56% | 1.0일 | 14/25 | 컷 | 판정 경험 있음 |
-| TypeScript | 55% | 55% | 12.5일 | 12/22 | 컷 | 게이트 0 — CONTRIBUTING '자율 코딩 에이전트 안내': **큐·대량 워크플로로 PR 을 열지 마라**(이슈·검색결과를 훑어 도는 방식). 어기면 계정 차단. 특정 사람이 그 건을 직접 고르고 리뷰까지 본인이 끌고 갈 때만 허용하고, 지시가 충돌하면 '운영자에게 이 문단을 보여주고 멈추라'고 적혀 있다. AI 보조 자체는 PR 본문에 밝히면 허용(밝히지 않으면 리뷰 없이 닫힘) · 자동 생성 댓글 금지 |
 | mind-map | 54% | 52% | 1.5일 | 20/37 | 컷 | — |
-| cesium | 54% | 74% | 9.3일 | 7/13 | 컷 | — |
+| vscode | 53% | 53% | 16.3일 | 18/34 | 컷 | 열린 PR 있음 — 저장소당 1건 · CLA 는 봇 댓글로 서명(@microsoft-github-policy-service agree) · 이슈 연결 권장이지만 정리 PR 은 이슈 없이도 머지 사례(#334095) · 버그 PR 은 메인테이너가 이슈 먼저 요구할 수 있음 |
 | rgthree-comfy | 52% | 50% | 3.8일 | 16/31 | 컷 | 열린 PR 있음 — 저장소당 1건 |
-| jest | 50% | 70% | 2.9일 | 7/14 | 컷 | — |
+| TypeScript | 52% | 52% | 12.5일 | 12/23 | 컷 | 게이트 0 — CONTRIBUTING '자율 코딩 에이전트 안내': **큐·대량 워크플로로 PR 을 열지 마라**(이슈·검색결과를 훑어 도는 방식). 어기면 계정 차단. 특정 사람이 그 건을 직접 고르고 리뷰까지 본인이 끌고 갈 때만 허용하고, 지시가 충돌하면 '운영자에게 이 문단을 보여주고 멈추라'고 적혀 있다. AI 보조 자체는 PR 본문에 밝히면 허용(밝히지 않으면 리뷰 없이 닫힘) · 자동 생성 댓글 금지 |
+| langfuse | 50% | 69% | 0.8일 | 8/16 | 컷 | 판정 경험 있음 |
 | berry | 49% | 52% | 23.4일 | 20/41 | 컷 | — |
 | impacket | 49% | 61% | 28.6일 | 17/35 | 컷 | 열린 PR 있음 — 저장소당 1건 |
-| eslint | 46% | 69% | 0.6일 | 13/28 | 컷 | 판정 경험 있음 · 게이트 0 — AI 보조 PR 은 **선행 이슈**가 있어야 받는다(eslint.org/docs/latest/contribute/ai-policy). PR 템플릿의 AI 체크박스를 정직하게 체크하면 이 정책이 적용된다 |
-| nocodb | 46% | 59% | 4.6일 | 6/13 | 컷 | 판정 경험 있음 |
+| nocodb | 47% | 58% | 4.9일 | 7/15 | 컷 | 판정 경험 있음 |
+| RSSHub | 45% | 59% | 0.0일 | 5/11 | 컷 | — |
 | serverless | 43% | 87% | 0.1일 | 3/7 | 표본 부족 | 열린 PR 있음 — 저장소당 1건 |
-| litellm | 41% | 52% | 0.8일 | 7/17 | 컷 | 열린 PR 있음 — 저장소당 1건 |
-| supabase | 41% | 46% | 0.9일 | 7/17 | 컷 | — |
-| directus | 40% | 64% | 5.7일 | 6/15 | 컷 | 판정 경험 있음 |
-| typeorm | 40% | 41% | 13.2일 | 12/30 | 컷 | 판정 경험 있음 |
+| promptfoo | 43% | 38% | 11.2일 | 16/37 | 컷 | 판정 경험 있음 |
+| node | 42% | 71% | 11.1일 | 5/12 | 컷 | 판정 경험 있음 |
+| nuclei | 40% | 42% | 0.7일 | 4/10 | 컷 | 열린 PR 있음 — 저장소당 1건 |
+| directus | 40% | 65% | 5.9일 | 6/15 | 컷 | 판정 경험 있음 |
+| nest | 38% | 41% | 0.8일 | 12/32 | 컷 | — |
 | FastGPT | 38% | 38% | 5.1일 | 3/8 | 표본 부족 | 판정 경험 있음 |
 | jupyterlab | 36% | 50% | 0.9일 | 4/11 | 컷 | 판정 경험 있음 |
+| typeorm | 36% | 42% | 13.2일 | 12/33 | 컷 | 판정 경험 있음 |
 | mermaid | 35% | 38% | 1.1일 | 12/34 | 컷 | 판정 경험 있음 |
-| next.js | 33% | 70% | 0.2일 | 2/6 | 표본 부족 | 커밋 서명 필수 · 기여 가이드가 사소한 정리 PR 은 닫힐 가능성이 높다고 명시 · PR 템플릿: 외부 기여자 PR 설명은 사람이 직접 써야 함 |
-| core | 32% | 25% | 1.4일 | 7/22 | 컷 | — |
-| strapi | 30% | 21% | 1.6일 | 8/27 | 컷 | 판정 경험 있음 |
+| angular | 34% | 46% | 2.1일 | 12/35 | 컷 | 판정 경험 있음 · CLA 서명 필요 — 2026-09-11 yoominho91 서명 완료(cla/google 통과) |
+| webpack | 33% | 33% | 0.2일 | 4/12 | 컷 | 게이트 0 — AGENTS.md 가 PR 본문 양식(Use of AI 섹션 필수, governance AI_POLICY: human-in-the-loop·질문에 답할 수 있어야 함)과 Co-authored-by 금지, 커밋 author 는 사람만을 REQUIRED 로 둔다 |
+| next.js | 33% | 68% | 0.4일 | 2/6 | 표본 부족 | 커밋 서명 필수 · 기여 가이드가 사소한 정리 PR 은 닫힐 가능성이 높다고 명시 · PR 템플릿: 외부 기여자 PR 설명은 사람이 직접 써야 함 |
+| supabase | 33% | 43% | 4.3일 | 6/18 | 컷 | — |
+| grafana | 32% | 59% | 0.7일 | 9/28 | 컷 | 판정 경험 있음 · 게이트 0 — 2026-06-22 부터 모든 커밋 서명 필수, 미서명 PR 은 닫는다(CONTRIBUTING, 에이전트 작성 PR 포함). CLA assistant 서명도 필요 |
 | cli | 30% | 38% | 3.9일 | 9/30 | 컷 | — |
-| vite | 29% | 36% | 19.3일 | 6/21 | 컷 | 판정 경험 있음 · 게이트 0 — CONTRIBUTING 'AI Policy': 댓글·이슈·PR 설명은 본인 말로 써야 함(LLM 이 대신 말하지 말 것). 어기면 바로 닫을 수 있음 |
-| babel | 26% | 56% | 1.2일 | 5/19 | 컷 | 게이트 0 — AI_POLICY.md: LLM 이 쓴 PR 설명 금지(본인이 직접 써야 함), LLM 산문은 앞에 명시 표기. 어기면 조직 차단까지. 설명을 사람이 쓰지 않는 한 내지 않는다 |
+| vitest | 28% | 33% | 4.3일 | 5/18 | 컷 | 게이트 0 — CONTRIBUTING 'AI Contributions': 실제 사람이 공식 템플릿으로 열고 AI 도구를 밝혀야 함. 사람 개입 없는 PR 은 'maybe automated' 라벨 후 1일 뒤 자동 닫힘, 답글도 LLM 이 쓴 게 아니어야 함 |
+| babel | 25% | 54% | 1.3일 | 5/20 | 컷 | 게이트 0 — AI_POLICY.md: LLM 이 쓴 PR 설명 금지(본인이 직접 써야 함), LLM 산문은 앞에 명시 표기. 어기면 조직 차단까지. 설명을 사람이 쓰지 않는 한 내지 않는다 |
+| core | 25% | 22% | 1.4일 | 7/28 | 컷 | — |
+| parcel | 25% | 25% | 2.3일 | 5/20 | 컷 | — |
 | algorithms | 25% | 25% | 4.4일 | 12/48 | 컷 | 열린 PR 있음 — 저장소당 1건 |
-| parcel | 24% | 24% | 1.6일 | 5/21 | 컷 | — |
-| vitest | 24% | 40% | 2.6일 | 4/17 | 컷 | 게이트 0 — CONTRIBUTING 'AI Contributions': 실제 사람이 공식 템플릿으로 열고 AI 도구를 밝혀야 함. 사람 개입 없는 PR 은 'maybe automated' 라벨 후 1일 뒤 자동 닫힘, 답글도 LLM 이 쓴 게 아니어야 함 |
-| AFFiNE | 23% | 24% | 0.3일 | 6/26 | 컷 | 판정 경험 있음 |
 | acorn | 22% | 45% | 0.9일 | 9/41 | 컷 | 게이트 0 — CONTRIBUTING: AI 언어모델이 (일부라도) 쓴 코드는 받지 않는다 |
-| prettier | 22% | 23% | 5.7일 | 6/27 | 컷 | — |
-| mikro-orm | 21% | 28% | 0.7일 | 4/19 | 컷 | 판정 경험 있음 |
-| prisma | 20% | 73% | 2.8일 | 1/5 | 표본 부족 | — |
-| cal.diy | 20% | 16% | 10.8일 | 9/45 | 컷 | 판정 경험 있음 · 게이트 0 — 외부 PR 에서 `required` 잡이 항상 실패 |
+| prettier | 21% | 23% | 5.7일 | 6/28 | 컷 | — |
+| cal.diy | 20% | 14% | 9.4일 | 8/41 | 컷 | 판정 경험 있음 · 게이트 0 — 외부 PR 에서 `required` 잡이 항상 실패 |
+| vite | 19% | 27% | 28.7일 | 5/26 | 컷 | 판정 경험 있음 · 게이트 0 — CONTRIBUTING 'AI Policy': 댓글·이슈·PR 설명은 본인 말로 써야 함(LLM 이 대신 말하지 말 것). 어기면 바로 닫을 수 있음 |
+| litellm | 18% | 36% | 0.1일 | 4/22 | 컷 | 열린 PR 있음 — 저장소당 1건 |
+| strapi | 18% | 13% | 1.0일 | 7/38 | 컷 | 판정 경험 있음 |
 | react-router | 17% | 53% | 0.0일 | 4/23 | 컷 | 판정 경험 있음 |
-| medusa | 17% | 62% | 0.8일 | 1/6 | 표본 부족 | 판정 경험 있음 · 게이트 0 — CONTRIBUTING 'Issues before PRs': 작업 전에 이슈가 먼저 있어야 한다 · PR 대상 브랜치는 main 이 아니라 `develop` · 브랜치 이름 접두사가 PR 라벨을 정한다(CLAUDE.md) · PR 템플릿이 What/Why/How/Testing + 사용 예제를 요구한다 · AI 정책은 없다 |
-| immich | 17% | 17% | 4.7일 | 5/30 | 컷 | 판정 경험 있음 · 게이트 0 — `changelog:*` 라벨이 메인테이너 전용 |
+| svelte | 17% | 17% | 2.4일 | 9/52 | 컷 | — |
+| medusa | 17% | 74% | 8.8일 | 1/6 | 표본 부족 | 판정 경험 있음 · 게이트 0 — CONTRIBUTING 'Issues before PRs': 작업 전에 이슈가 먼저 있어야 한다 · PR 대상 브랜치는 main 이 아니라 `develop` · 브랜치 이름 접두사가 PR 라벨을 정한다(CLAUDE.md) · PR 템플릿이 What/Why/How/Testing + 사용 예제를 요구한다 · AI 정책은 없다 |
+| mikro-orm | 15% | 22% | 0.5일 | 3/20 | 컷 | 판정 경험 있음 |
+| AFFiNE | 14% | 16% | 0.3일 | 3/21 | 컷 | 판정 경험 있음 |
+| immich | 12% | 12% | 3.5일 | 4/33 | 컷 | 판정 경험 있음 · 게이트 0 — `changelog:*` 라벨이 메인테이너 전용 |
 | cline | 11% | 30% | 2.1일 | 3/27 | 컷 | 판정 경험 있음 |
 | react | 6% | 11% | 0.6일 | 2/35 | 컷 | 판정 경험 있음 · 후보가 `/* DISABLED */` 주석 건이라 PR 보다 이슈가 맞다 |
-| budibase | 0% | 3% | 0.0일 | 0/3 | 표본 부족 | 판정 경험 있음 · 게이트 0 — 외부 PR 은 '작성자에게 배정된' 이슈를 참조해야 하는데 배정은 메인테이너만 한다 (#19555 가 이 봇 체크로 당일 닫혔다) |
-| turborepo | 0% | 95% | 0.1일 | 0/2 | 표본 부족 | 판정 경험 있음 |
-| payload | 0% | 29% | 0.3일 | 0/19 | 컷 | 판정 경험 있음 |
-| pdf.js | 0% | 22% | 1.2일 | 0/24 | 컷 | 판정 경험 있음 |
-| excalidraw | 0% | 13% | 2.5일 | 0/19 | 컷 | 열린 PR 있음 — 저장소당 1건 |
+| budibase | 0% | 3% | 0.0일 | 0/4 | 표본 부족 | 판정 경험 있음 · 게이트 0 — 외부 PR 은 '작성자에게 배정된' 이슈를 참조해야 하는데 배정은 메인테이너만 한다 (#19555 가 이 봇 체크로 당일 닫혔다) |
+| novu | 0% | 83% | 0.1일 | 0/2 | 표본 부족 | 판정 경험 있음 |
+| payload | 0% | 26% | 0.1일 | 0/20 | 컷 | 판정 경험 있음 |
+| pdf.js | 0% | 37% | 0.8일 | 0/16 | 컷 | 판정 경험 있음 |
+| excalidraw | 0% | 11% | 2.5일 | 0/26 | 컷 | 열린 PR 있음 — 저장소당 1건 |
+| prisma | 0% | 70% | 2.8일 | 0/4 | 표본 부족 | — |
 | Ghost | 0% | 0% | 표본 없음 | 0/3 | 표본 부족 | 열린 PR 있음 — 저장소당 1건 |
 | typebot.io | 0% | 0% | 표본 없음 | 0/12 | 컷 | 판정 경험 있음 |
 | drizzle-orm | 0% | 0% | 표본 없음 | 0/9 | 표본 부족 | drizzle-kit 의 snapshotsDiffer 는 beta(v1 재작성)에서 사라졌다 — main 쪽 수정은 곧 버려질 코드 |
-| vscode | 0% | 0% | 표본 없음 | 0/28 | 컷 | 열린 PR 있음 — 저장소당 1건 · CLA 는 봇 댓글로 서명(@microsoft-github-policy-service agree) · 이슈 연결 권장이지만 정리 PR 은 이슈 없이도 머지 사례(#334095) · 버그 PR 은 메인테이너가 이슈 먼저 요구할 수 있음 |
-| novu | —% | 90% | 0.1일 | 0/0 | 표본 없음 | 판정 경험 있음 |
+| turborepo | —% | 100% | 0.0일 | 0/0 | 표본 없음 | 판정 경험 있음 |
 | semi-design | —% | 70% | 8.4일 | 0/0 | 표본 없음 | 판정 경험 있음 |
 | outline | —% | —% | 표본 없음 | 0/0 | 표본 없음 | 판정 경험 있음 · AI 정책 없음 · 수락률 38%(3/8)·중앙 5.9일 로 로테이션 컷 |
 <!-- /auto:rotation -->
